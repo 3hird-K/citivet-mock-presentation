@@ -75,8 +75,8 @@ window.slidesData = [
                 {/* Visual Accent */}
                 <div data-aos="zoom-in" className="mb-10 relative">
                     <div className="absolute inset-0 bg-primary/20 blur-[60px] rounded-full animate-pulse-slow"></div>
-                    <div className="relative w-24 h-24 bg-card border border-primary/20 rounded-2xl flex items-center justify-center shadow-sm">
-                        <window.Icon name="Activity" size={48} className="text-primary" />
+                    <div className="relative w-24 h-24 bg-white/95 border border-white/10 rounded-2xl flex items-center justify-center shadow-sm p-3">
+                        <img src="src/icons/logo-dark.png" alt="SyncVet logo" className="w-full h-full object-contain" />
                     </div>
                 </div>
 
@@ -91,7 +91,7 @@ window.slidesData = [
 
                 <div data-aos="fade-up" data-aos-delay="300">
                     <a
-                        href="https://docs.google.com/document/d/1E8l9FYV4jhtoRUmHWkaCyxX7IwUQsTf5/edit"
+                        href="https://docs.google.com/document/d/1JWhOPdPINqqrwYysYh_Aunkdk3UicRt1wlWkpELnY3Q/edit?usp=sharing"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-3 px-8 py-3 bg-white/5 hover:bg-white/10 text-muted-foreground hover:text-foreground rounded-full font-black tracking-[0.2em] uppercase text-[10px] border border-white/10 hover:border-white/20 transition-all duration-300 active:scale-95 group backdrop-blur-md"

@@ -126,8 +126,8 @@ window.App = () => {
                     <header className="mb-10 flex items-start justify-between shrink-0 gap-6" data-aos="fade-down">
                         <div className="max-w-4xl">
                             <div className="flex items-center gap-3 mb-3">
-                                <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center border border-primary/20">
-                                    <Icon name="Activity" size={16} className="text-primary" />
+                                <div className="w-8 h-8 bg-white/95 rounded-lg flex items-center justify-center border border-white/10 p-1">
+                                    <img src="src/icons/logo-dark.png" alt="SyncVet logo" className="w-full h-full object-contain" />
                                 </div>
                                 <span className="text-[10px] font-black tracking-[0.3em] uppercase text-primary/70">SyncVet Defense • Slide {currentSlide + 1}</span>
                             </div>
