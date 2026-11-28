@@ -112,43 +112,56 @@ window.slidesData = [
             <div className="max-w-6xl mx-auto w-full">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4 items-stretch">
                     {/* Global Impact - Focused Hero */}
-                    <div data-aos="fade-right" className="bg-gradient-to-br from-destructive/10 to-transparent border border-destructive/20 rounded-3xl p-8 flex flex-col justify-center relative overflow-hidden group">
-                        <window.Icon name="Globe" size={120} className="absolute -right-8 -top-8 text-destructive/5 opacity-40 group-hover:rotate-12 transition-transform duration-1000" />
-                        <span className="text-destructive font-black uppercase tracking-[0.4em] text-[10px] mb-6 block border-l-2 border-destructive pl-4">Global Crisis</span>
-                        <div className="flex flex-col gap-2">
-                            <h3 className="text-6xl font-black text-foreground tracking-tighter">59k</h3>
-                            <p className="text-xl font-bold text-foreground/90 leading-tight">Human rabies deaths annually worldwide.</p>
+                    <div data-aos="fade-right" className="relative overflow-hidden rounded-3xl border border-destructive/20 bg-gradient-to-br from-destructive/15 via-card/80 to-card/40 p-8 flex flex-col justify-center group">
+                        <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.05]" />
+                        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-destructive/10 blur-3xl" />
+                        <window.Icon name="Globe" size={120} className="pointer-events-none absolute -right-8 -top-8 text-destructive/5 opacity-40 group-hover:rotate-12 transition-transform duration-1000" />
+                        <div className="relative z-10">
+                            <span className="text-destructive font-black uppercase tracking-[0.4em] text-[10px] mb-6 block border-l-2 border-destructive pl-4">Global Crisis</span>
+                            <div className="flex flex-col gap-2">
+                                <h3 className="text-6xl font-black text-foreground tracking-tighter">59k</h3>
+                                <p className="text-xl font-bold text-foreground/90 leading-tight">Human rabies deaths annually worldwide.</p>
+                            </div>
+                            <p className="text-sm text-muted-foreground mt-4 font-medium opacity-80 italic">Underserved communities are the most vulnerable.</p>
                         </div>
-                        <p className="text-sm text-muted-foreground mt-4 font-medium opacity-80 italic">Underserved communities are the most vulnerable.</p>
                     </div>
 
                     {/* National Context - Integrated Stats */}
-                    <div data-aos="fade-up" data-aos-delay="100" className="bg-card border border-border rounded-3xl p-8 flex flex-col justify-center relative overflow-hidden">
-                        <span className="text-primary font-black uppercase tracking-[0.4em] text-[10px] mb-6 block border-l-2 border-primary pl-4">National Scope</span>
-                        <div className="flex flex-col gap-6">
-                            <div className="flex flex-col gap-1">
-                                <h4 className="text-4xl font-black text-foreground">4.0M</h4>
-                                <p className="text-sm md:text-base text-muted-foreground font-medium leading-snug">Animal bite cases recorded in the Philippines every year.</p>
-                            </div>
-                            <div className="flex flex-col gap-1">
-                                <h4 className="text-4xl font-black text-primary">76%</h4>
-                                <p className="text-sm md:text-base text-muted-foreground font-medium leading-snug">Of bites come from owned but unvaccinated pets.</p>
+                    <div data-aos="fade-up" data-aos-delay="100" className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card/80 to-card/40 p-8 flex flex-col justify-center group">
+                        <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.05]" />
+                        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl" />
+                        <window.Icon name="Syringe" size={120} className="pointer-events-none absolute -right-6 -top-8 text-primary/5 opacity-50 group-hover:rotate-12 transition-transform duration-1000" />
+                        <div className="relative z-10">
+                            <span className="text-primary font-black uppercase tracking-[0.4em] text-[10px] mb-6 block border-l-2 border-primary pl-4">National Scope</span>
+                            <div className="flex flex-col gap-6">
+                                <div className="flex flex-col gap-1">
+                                    <h4 className="text-4xl font-black text-foreground">4.0M</h4>
+                                    <p className="text-sm md:text-base text-muted-foreground font-medium leading-snug">Animal bite cases recorded in the Philippines every year.</p>
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                    <h4 className="text-4xl font-black text-primary">76%</h4>
+                                    <p className="text-sm md:text-base text-muted-foreground font-medium leading-snug">Of bites come from owned but unvaccinated pets.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     {/* Local Challenge - Problem Statement */}
-                    <div data-aos="fade-left" data-aos-delay="200" className="bg-muted/30 border border-border rounded-3xl p-8 flex flex-col justify-center relative group">
-                        <div className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center text-primary mb-6 shadow-sm group-hover:rotate-6 transition-transform">
-                            <window.Icon name="DatabaseZap" size={24} />
-                        </div>
-                        <span className="text-muted-foreground font-black uppercase tracking-[0.4em] text-[10px] mb-4 block">The LGU Reality</span>
-                        <p className="text-lg md:text-xl font-bold text-foreground leading-snug">
-                            Local Government Units (LGUs) struggle with <span className="text-primary font-black underline decoration-4 underline-offset-4">fragmented records</span> and critical data delays.
-                        </p>
-                        <div className="mt-8 pt-6 border-t border-border flex items-center gap-3">
-                            <window.Icon name="FileWarning" size={16} className="text-destructive" />
-                            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Manual Inefficiency</span>
+                    <div data-aos="fade-left" data-aos-delay="200" className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-muted/40 via-card/80 to-card/40 p-8 flex flex-col justify-center group">
+                        <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.05]" />
+                        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/5 blur-3xl" />
+                        <div className="relative z-10">
+                            <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-6 shadow-sm group-hover:rotate-6 transition-transform">
+                                <window.Icon name="Landmark" size={24} />
+                            </div>
+                            <span className="text-muted-foreground font-black uppercase tracking-[0.4em] text-[10px] mb-4 block">The LGU Reality</span>
+                            <p className="text-lg md:text-xl font-bold text-foreground leading-snug">
+                                Local Government Units (LGUs) struggle with <span className="text-primary font-black underline decoration-4 underline-offset-4">fragmented records</span> and critical data delays.
+                            </p>
+                            <div className="mt-8 pt-6 border-t border-border flex items-center gap-3">
+                                <window.Icon name="FileWarning" size={16} className="text-destructive" />
+                                <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Manual Inefficiency</span>
+                            </div>
                         </div>
                     </div>
                 </div>
