@@ -68,7 +68,6 @@ const ZoomableImage = ({ src, alt, className }) => {
 window.slidesData = [
     {
         id: "title",
-        duration: 15,
         title: "SyncVet Overview",
         content: (
             <div className="flex flex-col items-center justify-center text-center max-w-4xl mx-auto py-12 relative">
@@ -106,7 +105,6 @@ window.slidesData = [
     },
     {
         id: "background",
-        duration: 30,
         title: "Background of the Study",
         content: (
             <div className="max-w-6xl mx-auto w-full">
@@ -171,44 +169,50 @@ window.slidesData = [
     },
     {
         id: "problem",
-        duration: 90,
         title: "Statement of the Problem",
         content: (
             <div className="flex flex-col gap-6 pt-4 max-w-6xl mx-auto w-full">
-                <div data-aos="fade-right" className="p-6 md:p-8 rounded-xl bg-primary/5 border border-primary/10 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-6 shrink-0">
-                    <div className="bg-primary/10 p-4 rounded-lg shrink-0 text-primary border border-primary/20">
+                {/* General Problem */}
+                <div data-aos="fade-right" className="relative overflow-hidden p-6 md:p-8 rounded-2xl bg-gradient-to-br from-primary/10 via-card/80 to-card/40 border border-primary/20 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-6 shrink-0">
+                    <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.05]" />
+                    <div className="pointer-events-none absolute -right-12 -top-16 h-40 w-40 rounded-full bg-primary/10 blur-3xl" />
+                    <div className="relative z-10 bg-primary/10 p-4 rounded-lg shrink-0 text-primary border border-primary/20">
                         <window.Icon name="Target" size={32} />
                     </div>
-                    <div>
+                    <div className="relative z-10">
                         <h3 className="text-primary font-black uppercase tracking-[0.2em] text-[10px] mb-2">General Problem</h3>
-                        <p className="text-xl md:text-2xl font-bold text-foreground leading-tight tracking-tight">Fragmented and <span className="text-primary font-black uppercase">paper-dependent</span> workflows due to the lack of an integrated digital system.</p>
+                        <p className="text-lg md:text-xl font-bold text-foreground leading-snug tracking-tight">The <span className="text-primary font-black">City Veterinary Office (CVO) of Cagayan de Oro City</span> has no integrated digital records system, so field and office processes stay disconnected, records risk being lost, and reports are delayed.</p>
                     </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+
+                {/* Specific Problems */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {[
-                        { title: "Disconnected Systems", icon: "Link2Off", desc: "Field and walk-in records are completely separated." },
-                        { title: "No Mobile Tool", icon: "Smartphone", desc: "Lack of an offline-ready application for field data capture." },
-                        { title: "Delayed Integration", icon: "Clock", desc: "No real-time data access significantly slows down critical decisions." },
-                        { title: "Reactive Planning", icon: "Brain", desc: "Lack of predictive tools leads to resource stockouts or waste." }
+                        { title: "Field Data Loss", icon: "FileWarning", desc: "Paper logbooks from vaccination drives can be lost or damaged before they are encoded." },
+                        { title: "No Real-Time Sync", icon: "WifiOff", desc: "Field records reach the office only after being returned and manually encoded." },
+                        { title: "One Pet at a Time", icon: "PawPrint", desc: "Several pets of one owner cannot easily be registered under a single profile." },
+                        { title: "Separate Service Records", icon: "Files", desc: "Vaccination, walk-in, and spay/neuter logs are not linked to a shared owner or animal profile." },
+                        { title: "Slow, Error-Prone Reports", icon: "ClipboardList", desc: "Manual consolidation delays reports and invites encoding mistakes." },
+                        { title: "No Forecasting Tools", icon: "Brain", desc: "Vaccine supply, staffing, and scheduling are estimated manually and reactively." }
                     ].map((p, i) => (
-                        <div key={i} data-aos="fade-up" data-aos-delay={`${i * 100}`} className="flex items-center gap-5 p-5 rounded-xl bg-muted/20 border border-border/50">
-                            <div className="w-12 h-12 rounded-lg bg-card border border-border flex items-center justify-center shrink-0">
-                                <window.Icon name={p.icon} size={24} className="text-primary" />
+                        <div key={i} data-aos="fade-up" data-aos-delay={`${i * 100}`} className="group relative overflow-hidden flex items-start gap-4 p-5 rounded-2xl bg-gradient-to-br from-card/90 to-muted/20 border border-border/70 hover:border-primary/30 transition-all duration-300">
+                            <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
+                            <div className="relative z-10 w-11 h-11 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary group-hover:scale-105 transition-transform">
+                                <window.Icon name={p.icon} size={22} />
                             </div>
-                            <div className="text-left">
-                                <h4 className="font-black text-foreground text-xl tracking-tight uppercase mb-0.5">{p.title}</h4>
-                                <p className="text-sm md:text-base text-muted-foreground font-medium leading-snug">{p.desc}</p>
+                            <div className="relative z-10 text-left">
+                                <h4 className="font-black text-foreground text-base md:text-lg tracking-tight uppercase mb-1">{p.title}</h4>
+                                <p className="text-sm text-muted-foreground font-medium leading-snug">{p.desc}</p>
                             </div>
                         </div>
                     ))}
                 </div>
             </div>
         ),
-        notes: "Our research identified one general problem and five specific problems..."
+        notes: "Our research identified one general problem and six specific problems. The CVO has no integrated digital records system, so field and office processes stay disconnected, records risk being lost, and reports are delayed. These break down into field data loss, no real-time sync, single-pet registration, separate service records, slow and error-prone reports, and no forecasting tools."
     },
     {
         id: "objectives",
-        duration: 90,
         title: "Objectives of the Study",
         content: (
             <div className="flex flex-col gap-8 pt-4 max-w-6xl mx-auto w-full">
@@ -241,7 +245,6 @@ window.slidesData = [
     },
     {
         id: "significance",
-        duration: 45,
         title: "Significance of the Study",
         content: (
             <div className="max-w-6xl mx-auto w-full flex flex-col gap-8">
@@ -293,7 +296,6 @@ window.slidesData = [
     },
     {
         id: "scope",
-        duration: 60,
         title: "Scope & Limitations",
         content: (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 items-stretch max-w-6xl mx-auto w-full">
@@ -372,7 +374,6 @@ window.slidesData = [
     // },
     {
         id: "comparison",
-        duration: 60,
         title: "Related Systems Comparison",
         content: (
             <div data-aos="fade-up" className="overflow-x-auto rounded-xl border border-border bg-card shadow-md mb-4 mt-6 max-w-6xl mx-auto w-full custom-scrollbar">
@@ -422,7 +423,6 @@ window.slidesData = [
     },
     {
         id: "methodology",
-        duration: 120,
         title: "Software Development Methodology",
         content: (
             <div className="flex flex-col gap-8 pt-4 max-w-6xl mx-auto w-full">
@@ -489,12 +489,11 @@ window.slidesData = [
     },
     {
         id: "usecase",
-        duration: 90,
         title: "Use Case Diagram",
         content: (
             <div className="flex flex-col items-center justify-center pt-8 max-w-5xl mx-auto w-full">
                 <div data-aos="zoom-in" className="bg-card p-4 md:p-6 rounded-2xl border border-border shadow-md relative w-full overflow-hidden">
-                    <ZoomableImage src="src/assets/usecase.jpg" alt="SyncVet Use Case Diagram" className="w-full h-auto max-h-[55vh] object-contain rounded-xl border border-border/50 bg-white/5 dark:bg-black/20 p-1" />
+                    <ZoomableImage src="src/assets/usecase.png" alt="SyncVet Use Case Diagram" className="w-full h-auto max-h-[55vh] object-contain rounded-xl border border-border/50 bg-white/5 dark:bg-black/20 p-1" />
                 </div>
                 <p data-aos="fade-up" data-aos-delay="200" className="mt-8 text-sm md:text-base text-muted-foreground font-medium text-center bg-muted/30 px-8 py-4 rounded-xl border border-border">
                     <span className="text-primary font-black uppercase tracking-widest text-[10px] block mb-1">Functional Mapping</span>
@@ -506,12 +505,11 @@ window.slidesData = [
     },
     {
         id: "architecture",
-        duration: 90,
         title: "System Architecture",
         content: (
             <div className="flex flex-col items-center justify-center pt-8 max-w-5xl mx-auto w-full">
                 <div data-aos="zoom-in" className="bg-card p-4 md:p-6 rounded-2xl border border-border shadow-md relative w-full overflow-hidden">
-                    <ZoomableImage src="src/assets/systemarchitecture.jpg" alt="SyncVet System Architecture" className="w-full h-auto max-h-[55vh] object-contain rounded-xl border border-border/50 bg-white/5 dark:bg-black/20 p-1" />
+                    <ZoomableImage src="src/assets/systemarchitecture.png" alt="SyncVet System Architecture" className="w-full h-auto max-h-[55vh] object-contain rounded-xl border border-border/50 bg-white/5 dark:bg-black/20 p-1" />
                 </div>
                 <p data-aos="fade-up" data-aos-delay="200" className="mt-8 text-sm md:text-base text-muted-foreground font-medium text-center bg-muted/30 px-8 py-4 rounded-xl border border-border">
                     <span className="text-primary font-black uppercase tracking-widest text-[10px] block mb-1">Technical Stack</span>
@@ -523,12 +521,11 @@ window.slidesData = [
     },
     {
         id: "dataflow",
-        duration: 120,
         title: "Data Flow Diagram",
         content: (
             <div className="flex flex-col items-center justify-center pt-8 max-w-5xl mx-auto w-full">
                 <div data-aos="zoom-in" className="bg-card p-4 md:p-6 rounded-2xl border border-border shadow-md relative w-full overflow-hidden">
-                    <ZoomableImage src="src/assets/dataflowdiagram.png" alt="SyncVet Data Flow Diagram" className="w-full h-auto max-h-[55vh] object-contain rounded-xl border border-border/50 bg-white/5 dark:bg-black/20 p-1" />
+                    <ZoomableImage src="src/assets/dataflowdiagrams.png" alt="SyncVet Data Flow Diagram" className="w-full h-auto max-h-[55vh] object-contain rounded-xl border border-border/50 bg-white/5 dark:bg-black/20 p-1" />
                 </div>
                 <p data-aos="fade-up" data-aos-delay="200" className="mt-8 text-sm md:text-base text-muted-foreground font-medium text-center bg-muted/30 px-8 py-4 rounded-xl border border-border">
                     <span className="text-primary font-black uppercase tracking-widest text-[10px] block mb-1">Process Logic</span>
@@ -540,7 +537,6 @@ window.slidesData = [
     },
     {
         id: "requirements",
-        duration: 60,
         title: "System Requirements",
         content: (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 max-w-6xl mx-auto w-full">
@@ -598,7 +594,7 @@ window.slidesData = [
                             { name: "Supabase", icon: "Database", desc: "Backend & Real-time" },
                             { name: "Clerk", icon: "ShieldCheck", desc: "Authentication" },
                             { name: "Tailwind / ShadCN", icon: "Palette", desc: "UI Components" },
-                            { name: "Vercel / Render", icon: "Cloud", desc: "Hosting Services" }
+                            { name: "Vercel / Expo.dev", icon: "Cloud", desc: "Web & Mobile Deployment" }
                         ].map((s, i) => (
                             <div key={i} className="p-4 bg-muted/20 border border-border/50 rounded-xl flex flex-col gap-2 group hover:bg-muted/40 transition-colors">
                                 <window.Icon name={s.icon} size={20} className="text-primary group-hover:scale-110 transition-transform" />
@@ -622,7 +618,6 @@ window.slidesData = [
     },
     {
         id: "conclusion",
-        duration: 45,
         title: "Conclusion",
         content: (
             <div className="flex flex-col gap-8 pt-4 max-w-5xl mx-auto w-full">
@@ -651,7 +646,6 @@ window.slidesData = [
     },
     {
         id: "references",
-        duration: 0,
         title: "References",
         content: (
             <div data-aos="zoom-in" className="flex flex-col max-w-6xl mx-auto w-full h-[65vh]">
@@ -742,7 +736,6 @@ window.slidesData = [
     },
     {
         id: "qa",
-        duration: 0,
         title: "Q&A",
         content: (
             <div className="flex flex-col items-center justify-center min-h-[500px] text-center w-full">
