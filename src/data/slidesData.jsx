@@ -29,6 +29,7 @@ const ZoomableImage = ({ src, alt, className }) => {
             />
             {isOpen && window.ReactDOM && window.ReactDOM.createPortal(
                 <div
+                    data-image-viewer-open="true"
                     className="fixed inset-0 z-[100000] bg-black/95 backdrop-blur-xl overflow-auto custom-scrollbar"
                     onClick={() => { setIsOpen(false); setIsZoomedIn(false); }}
                 >
@@ -58,6 +59,310 @@ const ZoomableImage = ({ src, alt, className }) => {
                             Click image to zoom in, anywhere else to close
                         </p>
                     )}
+                </div>,
+                document.body
+            )}
+        </React.Fragment>
+    );
+};
+
+const DIAGRAMS = [
+    {
+        id: "context",
+        title: "Context Diagram",
+        label: "System Boundary",
+        src: "src/assets/diagrams/context-diagram.png",
+        alt: "SyncVet context diagram showing external actors and the system boundary",
+        description: "Defines the system boundary and the external actors that exchange information with SyncVet.",
+        icon: "Globe"
+    },
+    {
+        id: "usecase",
+        title: "Use Case Diagram",
+        label: "Functional Mapping",
+        src: "src/assets/diagrams/usecase-diagram.png",
+        alt: "SyncVet use case diagram showing user roles and platform functions",
+        description: "Maps the core functions available to field staff, pet owners, and CVO administrators.",
+        icon: "Users"
+    },
+    {
+        id: "dataflow",
+        title: "Data Flow Diagram",
+        label: "Process Logic",
+        src: "src/assets/diagrams/dataflow-diagram.png",
+        alt: "SyncVet data flow diagram showing records moving from capture to database",
+        description: "Traces records from offline field capture through sync to the central database and forecast output.",
+        icon: "Workflow"
+    },
+    {
+        id: "architecture",
+        title: "System Architecture",
+        label: "Technical Stack",
+        src: "src/assets/diagrams/system-architecture.png",
+        alt: "SyncVet system architecture diagram showing app, portal, sync engine, and database layers",
+        description: "Shows the mobile app, web portal, sync engine, database, and predictive engine layers.",
+        icon: "Layers"
+    },
+    {
+        id: "network",
+        title: "Network Diagram",
+        label: "Infrastructure",
+        src: "src/assets/diagrams/network-diagram.png",
+        alt: "SyncVet network diagram showing connected devices, cloud services, and CVO office",
+        description: "Shows how devices, cloud services, and the CVO office connect to keep data available.",
+        icon: "Network"
+    },
+    {
+        id: "erd",
+        title: "ER Diagram",
+        label: "Data Model",
+        src: "src/assets/diagrams/erd.png",
+        alt: "SyncVet entity relationship diagram showing owner, animal, and service records",
+        description: "Defines the core entities and relationships behind owner, animal, and service records.",
+        icon: "Database"
+    }
+];
+
+const clampDiagramZoom = (value) => Math.min(4, Math.max(0.5, Math.round(value * 100) / 100));
+
+const DiagramGallery = () => {
+    const [activeIndex, setActiveIndex] = React.useState(0);
+    const [isOpen, setIsOpen] = React.useState(false);
+    const [zoom, setZoom] = React.useState(1);
+    const [isDragging, setIsDragging] = React.useState(false);
+    const scrollRef = React.useRef(null);
+    const dragRef = React.useRef(null);
+
+    const activeDiagram = DIAGRAMS[activeIndex];
+
+    const changeDiagram = (nextIndex) => {
+        const wrappedIndex = (nextIndex + DIAGRAMS.length) % DIAGRAMS.length;
+        setActiveIndex(wrappedIndex);
+        setZoom(1);
+        if (scrollRef.current) {
+            scrollRef.current.scrollLeft = 0;
+            scrollRef.current.scrollTop = 0;
+        }
+    };
+
+    const stepZoom = (delta) => setZoom((previous) => clampDiagramZoom(previous + delta));
+
+    React.useEffect(() => {
+        DIAGRAMS.forEach((diagram) => {
+            const image = new Image();
+            image.src = diagram.src;
+        });
+    }, []);
+
+    React.useEffect(() => {
+        if (!isOpen) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        const handleKeyDown = (event) => {
+            const key = event.key;
+            const handledKeys = ['Escape', 'ArrowLeft', 'ArrowRight', ' ', 'Spacebar', 'n', 'N', '+', '=', '-', '0'];
+            if (!handledKeys.includes(key)) return;
+
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+            if (key === 'Escape') setIsOpen(false);
+            else if (key === 'ArrowLeft') changeDiagram(activeIndex - 1);
+            else if (key === 'ArrowRight') changeDiagram(activeIndex + 1);
+            else if (key === '0') setZoom(1);
+            else if (key === '+' || key === '=') stepZoom(0.25);
+            else if (key === '-') stepZoom(-0.25);
+        };
+
+        window.addEventListener('keydown', handleKeyDown, true);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener('keydown', handleKeyDown, true);
+        };
+    }, [isOpen, activeIndex]);
+
+    const handlePointerDown = (event) => {
+        if (zoom <= 1 || event.button !== 0 || event.target.closest('button')) return;
+        dragRef.current = {
+            x: event.clientX,
+            y: event.clientY,
+            left: scrollRef.current?.scrollLeft || 0,
+            top: scrollRef.current?.scrollTop || 0
+        };
+        setIsDragging(true);
+        scrollRef.current?.setPointerCapture?.(event.pointerId);
+    };
+
+    const handlePointerMove = (event) => {
+        if (!dragRef.current || !scrollRef.current) return;
+        scrollRef.current.scrollLeft = dragRef.current.left - (event.clientX - dragRef.current.x);
+        scrollRef.current.scrollTop = dragRef.current.top - (event.clientY - dragRef.current.y);
+    };
+
+    const handlePointerUp = (event) => {
+        dragRef.current = null;
+        setIsDragging(false);
+        if (scrollRef.current?.hasPointerCapture?.(event.pointerId)) {
+            scrollRef.current.releasePointerCapture(event.pointerId);
+        }
+    };
+
+    const lightboxButtonClass = "h-10 w-10 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 border border-white/15 transition-all active:scale-95";
+
+    return (
+        <React.Fragment>
+            <div className="mx-auto grid h-full min-h-0 max-h-full w-full max-w-[1500px] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-4 py-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] lg:grid-rows-1">
+                <aside data-aos="fade-right" className="flex min-h-0 flex-col pr-1">
+                    <div className="shrink-0 px-1 pb-3 pt-1">
+                        <span className="text-primary font-black uppercase tracking-[0.3em] text-[10px]">Diagram Library</span>
+                        <h3 className="mt-1 text-lg font-black uppercase tracking-tight text-foreground">System Views</h3>
+                    </div>
+
+                    <div className="flex min-h-0 gap-2 overflow-x-auto custom-scrollbar lg:flex-col lg:overflow-y-auto lg:pr-1" role="tablist" aria-label="System diagrams">
+                        {DIAGRAMS.map((diagram, index) => {
+                            const isActive = index === activeIndex;
+                            return (
+                                <button
+                                    key={diagram.id}
+                                    role="tab"
+                                    aria-selected={isActive}
+                                    onClick={() => changeDiagram(index)}
+                                    className={`group flex w-[190px] shrink-0 items-center gap-3 rounded-xl border px-3 py-3 text-left transition-all duration-300 active:scale-[0.98] lg:w-full ${
+                                        isActive
+                                            ? 'border-primary bg-primary text-primary-foreground shadow-lg'
+                                            : 'border-transparent bg-transparent text-muted-foreground hover:border-primary/20 hover:bg-muted/40 hover:text-foreground'
+                                    }`}
+                                >
+                                    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                                        isActive ? 'bg-white/15 text-white' : 'bg-primary/10 text-primary group-hover:bg-primary/20'
+                                    }`}>
+                                        <window.Icon name={diagram.icon} size={18} />
+                                    </span>
+                                    <span className="min-w-0 flex-1">
+                                        <span className="block truncate text-[11px] font-black uppercase tracking-tight">{diagram.title}</span>
+                                        <span className={`block truncate text-[9px] font-bold uppercase tracking-widest ${isActive ? 'text-white/60' : 'text-muted-foreground/70'}`}>
+                                            {diagram.label}
+                                        </span>
+                                    </span>
+                                    <span className={`text-[10px] font-black tabular-nums ${isActive ? 'text-white/60' : 'text-muted-foreground/40'}`}>
+                                        {String(index + 1).padStart(2, '0')}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    <div className="hidden shrink-0 items-center justify-between px-1 pt-3 lg:flex">
+                        <button
+                            onClick={() => changeDiagram(activeIndex - 1)}
+                            aria-label="Previous diagram"
+                            className="h-9 w-9 rounded-lg flex items-center justify-center border border-border bg-muted/30 text-muted-foreground hover:text-foreground hover:border-primary/30 transition-all active:scale-95"
+                        >
+                            <window.Icon name="ChevronLeft" size={18} />
+                        </button>
+                        <span className="text-[10px] font-black tracking-widest text-muted-foreground tabular-nums">
+                            {activeIndex + 1} / {DIAGRAMS.length}
+                        </span>
+                        <button
+                            onClick={() => changeDiagram(activeIndex + 1)}
+                            aria-label="Next diagram"
+                            className="h-9 w-9 rounded-lg flex items-center justify-center border border-border bg-muted/30 text-muted-foreground hover:text-foreground hover:border-primary/30 transition-all active:scale-95"
+                        >
+                            <window.Icon name="ChevronRight" size={18} />
+                        </button>
+                    </div>
+                </aside>
+
+                <section data-aos="zoom-in" className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-premium">
+                    <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/20 px-5 py-4">
+                        <div className="min-w-0">
+                            <span className="text-primary font-black uppercase tracking-[0.3em] text-[10px]">{activeDiagram.label}</span>
+                            <h3 className="mt-1 truncate text-xl md:text-2xl font-black uppercase tracking-tight text-foreground">{activeDiagram.title}</h3>
+                        </div>
+                        <span className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-primary tabular-nums">
+                            {String(activeIndex + 1).padStart(2, '0')} / {String(DIAGRAMS.length).padStart(2, '0')}
+                        </span>
+                    </div>
+
+                    <button
+                        onClick={() => setIsOpen(true)}
+                        aria-label={`Open ${activeDiagram.title} in full-screen zoom viewer`}
+                        className="group relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-white p-3 md:p-6"
+                    >
+                        <img
+                            key={activeDiagram.id}
+                            src={activeDiagram.src}
+                            alt={activeDiagram.alt}
+                            draggable={false}
+                            className="h-full w-full select-none object-contain transition-transform duration-500 group-hover:scale-[1.015]"
+                        />
+                        <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white opacity-70 backdrop-blur-md transition-all group-hover:scale-110 group-hover:opacity-100">
+                            <window.Icon name="Maximize2" size={18} />
+                        </span>
+                    </button>
+
+                    <div className="shrink-0 border-t border-border bg-muted/20 px-5 py-3">
+                        <p className="text-xs md:text-sm font-medium leading-snug text-muted-foreground">
+                            {activeDiagram.description}
+                        </p>
+                    </div>
+                </section>
+            </div>
+
+            {isOpen && window.ReactDOM.createPortal(
+                <div
+                    ref={scrollRef}
+                    data-image-viewer-open="true"
+                    onPointerDown={handlePointerDown}
+                    onPointerMove={handlePointerMove}
+                    onPointerUp={handlePointerUp}
+                    onPointerCancel={handlePointerUp}
+                    className={`fixed inset-0 z-[100000] flex flex-col overflow-auto custom-scrollbar bg-black/95 text-white backdrop-blur-xl ${
+                        isDragging && zoom > 1 ? 'cursor-grabbing' : zoom > 1 ? 'cursor-grab' : 'cursor-default'
+                    }`}
+                >
+                    <div className="flex min-h-full flex-1 items-start justify-start px-4 pb-20 pt-4 md:px-10 md:pb-24 md:pt-10">
+                        <img
+                            key={activeDiagram.id}
+                            src={activeDiagram.src}
+                            alt={activeDiagram.alt}
+                            draggable={false}
+                            onDoubleClick={() => setZoom(1)}
+                            style={{ width: `${zoom * 100}%`, maxWidth: 'none' }}
+                            className="m-auto h-auto select-none rounded-lg bg-white shadow-[0_0_120px_rgba(0,0,0,0.8)]"
+                        />
+                    </div>
+
+                    <div
+                        className="fixed bottom-5 left-1/2 z-20 flex max-w-[95vw] -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-2xl border border-white/10 bg-black/60 p-1.5 backdrop-blur-md sm:bottom-6 sm:rounded-full"
+                        onPointerDown={(event) => event.stopPropagation()}
+                    >
+                        <button onClick={() => changeDiagram(activeIndex - 1)} aria-label="Previous diagram" className={lightboxButtonClass}>
+                            <window.Icon name="ChevronLeft" size={20} />
+                        </button>
+                        <button onClick={() => stepZoom(-0.25)} aria-label="Zoom out" className={lightboxButtonClass}>
+                            <window.Icon name="ZoomOut" size={20} />
+                        </button>
+                        <span className="min-w-[64px] text-center text-sm font-black tracking-wider tabular-nums">{Math.round(zoom * 100)}%</span>
+                        <button onClick={() => stepZoom(0.25)} aria-label="Zoom in" className={lightboxButtonClass}>
+                            <window.Icon name="ZoomIn" size={20} />
+                        </button>
+                        <button onClick={() => setZoom(1)} aria-label="Fit diagram to screen" className={lightboxButtonClass}>
+                            <window.Icon name="RotateCcw" size={18} />
+                        </button>
+                        <button onClick={() => changeDiagram(activeIndex + 1)} aria-label="Next diagram" className={lightboxButtonClass}>
+                            <window.Icon name="ChevronRight" size={20} />
+                        </button>
+                        <button
+                            onClick={() => setIsOpen(false)}
+                            aria-label="Close full-screen viewer"
+                            className="h-10 w-10 rounded-full flex items-center justify-center bg-destructive/80 hover:bg-destructive transition-all active:scale-95"
+                        >
+                            <window.Icon name="X" size={22} />
+                        </button>
+                    </div>
                 </div>,
                 document.body
             )}
@@ -488,52 +793,10 @@ window.slidesData = [
         notes: "We adopted Agile Scrum for its iterative nature. Our 2-week sprints allowed us to handle complex offline-sync requirements. Roles were clearly defined, and our product backlog focused on the core features like offline capture and QR passports."
     },
     {
-        id: "usecase",
-        title: "Use Case Diagram",
-        content: (
-            <div className="flex flex-col items-center justify-center pt-8 max-w-5xl mx-auto w-full">
-                <div data-aos="zoom-in" className="bg-card p-4 md:p-6 rounded-2xl border border-border shadow-md relative w-full overflow-hidden">
-                    <ZoomableImage src="src/assets/usecase.png" alt="SyncVet Use Case Diagram" className="w-full h-auto max-h-[55vh] object-contain rounded-xl border border-border/50 bg-white/5 dark:bg-black/20 p-1" />
-                </div>
-                <p data-aos="fade-up" data-aos-delay="200" className="mt-8 text-sm md:text-base text-muted-foreground font-medium text-center bg-muted/30 px-8 py-4 rounded-xl border border-border">
-                    <span className="text-primary font-black uppercase tracking-widest text-[10px] block mb-1">Functional Mapping</span>
-                    Illustrates core platform interactions and user roles within the SyncVet ecosystem. <span className="text-foreground font-bold">Click image to enlarge.</span>
-                </p>
-            </div>
-        ),
-        notes: "This Use Case diagram highlights the primary functions available to Field Staff, Pet Owners, and CVO Admins..."
-    },
-    {
-        id: "architecture",
-        title: "System Architecture",
-        content: (
-            <div className="flex flex-col items-center justify-center pt-8 max-w-5xl mx-auto w-full">
-                <div data-aos="zoom-in" className="bg-card p-4 md:p-6 rounded-2xl border border-border shadow-md relative w-full overflow-hidden">
-                    <ZoomableImage src="src/assets/systemarchitecture.png" alt="SyncVet System Architecture" className="w-full h-auto max-h-[55vh] object-contain rounded-xl border border-border/50 bg-white/5 dark:bg-black/20 p-1" />
-                </div>
-                <p data-aos="fade-up" data-aos-delay="200" className="mt-8 text-sm md:text-base text-muted-foreground font-medium text-center bg-muted/30 px-8 py-4 rounded-xl border border-border">
-                    <span className="text-primary font-black uppercase tracking-widest text-[10px] block mb-1">Technical Stack</span>
-                    Architecture featuring the React Native app, Web portal, and a <span className="text-primary font-bold">Predictive Engine</span> for monthly forecasting. <span className="text-foreground font-bold">Click image to enlarge.</span>
-                </p>
-            </div>
-        ),
-        notes: "This slide illustrates how SyncVet works from a technical standpoint, including our offline-first sync engine..."
-    },
-    {
-        id: "dataflow",
-        title: "Data Flow Diagram",
-        content: (
-            <div className="flex flex-col items-center justify-center pt-8 max-w-5xl mx-auto w-full">
-                <div data-aos="zoom-in" className="bg-card p-4 md:p-6 rounded-2xl border border-border shadow-md relative w-full overflow-hidden">
-                    <ZoomableImage src="src/assets/dataflowdiagrams.png" alt="SyncVet Data Flow Diagram" className="w-full h-auto max-h-[55vh] object-contain rounded-xl border border-border/50 bg-white/5 dark:bg-black/20 p-1" />
-                </div>
-                <p data-aos="fade-up" data-aos-delay="200" className="mt-8 text-sm md:text-base text-muted-foreground font-medium text-center bg-muted/30 px-8 py-4 rounded-xl border border-border">
-                    <span className="text-primary font-black uppercase tracking-widest text-[10px] block mb-1">Process Logic</span>
-                    Data flows from field capture to a cloud database, where <span className="text-primary font-bold">Past-Month data</span> generates the next forecast. <span className="text-foreground font-bold">Click image to enlarge.</span>
-                </p>
-            </div>
-        ),
-        notes: "This data flow diagram illustrates how records captured offline in the field are queued locally and synchronized to the central database once connection is restored..."
+        id: "diagrams",
+        title: "System Diagrams",
+        content: <DiagramGallery />,
+        notes: "We can switch between the context, use case, data flow, architecture, network, and ER diagrams from this one slide. The use case view highlights the primary functions available to field staff, pet owners, and CVO admins. The data flow view shows offline field records syncing to the central database and using past-month data for forecasts. The architecture view explains the mobile app, web portal, offline-first sync engine, and predictive engine. Open the full-screen viewer whenever the panel needs a closer look."
     },
     {
         id: "requirements",

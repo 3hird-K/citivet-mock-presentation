@@ -58,6 +58,7 @@ window.App = () => {
 
     useEffect(() => {
         const handleKeyDown = (e) => {
+            if (document.querySelector('[data-image-viewer-open="true"]')) return;
             if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
             if (e.key === 'ArrowLeft') prevSlide();
             if (e.key === 'n') setShowNotes(prev => !prev);
