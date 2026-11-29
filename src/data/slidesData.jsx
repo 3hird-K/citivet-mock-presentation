@@ -323,7 +323,7 @@ const DiagramGallery = () => {
                         isDragging && zoom > 1 ? 'cursor-grabbing' : zoom > 1 ? 'cursor-grab' : 'cursor-default'
                     }`}
                 >
-                    <div className="flex min-h-full flex-1 items-start justify-start px-4 pb-20 pt-4 md:px-10 md:pb-24 md:pt-10">
+                    <div className="flex flex-1 items-start justify-start p-4 md:p-10">
                         <img
                             key={activeDiagram.id}
                             src={activeDiagram.src}
@@ -336,7 +336,7 @@ const DiagramGallery = () => {
                     </div>
 
                     <div
-                        className="fixed bottom-5 left-1/2 z-20 flex max-w-[95vw] -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-2xl border border-white/10 bg-black/60 p-1.5 backdrop-blur-md sm:bottom-6 sm:rounded-full"
+                        className="sticky bottom-0 z-20 flex w-fit max-w-[95vw] shrink-0 flex-wrap items-center justify-center self-center gap-2 rounded-t-xl border border-b-0 border-white/10 bg-black/75 px-4 py-3 backdrop-blur-md"
                         onPointerDown={(event) => event.stopPropagation()}
                     >
                         <button onClick={() => changeDiagram(activeIndex - 1)} aria-label="Previous diagram" className={lightboxButtonClass}>
