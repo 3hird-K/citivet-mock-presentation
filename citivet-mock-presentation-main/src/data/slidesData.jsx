@@ -719,24 +719,24 @@ window.slidesData = [
                 {[
                     {
                         num: "1",
-                        objective: "Objective 1 — System Development",
-                        status: "Achieved",
+                        objective: "System Development",
+                        status: "",
                         icon: "Code2",
                         color: "primary",
                         text: "SyncVet was successfully built as an integrated React Native Android app and Next.js web portal supported by a Supabase PostgreSQL backend."
                     },
                     {
                         num: "2",
-                        objective: "Objective 2 — Field & Office Operations",
-                        status: "Verified",
+                        objective: "Field & Office Operations",
+                        status: "",
                         icon: "CheckCircle2",
                         color: "primary",
                         text: "Pilot testing confirmed that offline field recording, multi-pet registration under one owner, and mobile-to-web synchronization performed with 100% functional accuracy across 55 test cases."
                     },
                     {
                         num: "3",
-                        objective: "Objective 3 — Usability Evaluation",
-                        status: "Evaluated",
+                        objective: "Usability Evaluation",
+                        status: "",
                         icon: "ClipboardCheck",
                         color: "primary",
                         text: "Usability evaluation with 25 respondents confirmed strong user adoption willingness, while providing valuable feedback for future UI workflow refinements."
@@ -752,7 +752,7 @@ window.slidesData = [
                             <div className="flex-1">
                                 <div className="flex items-center gap-3 mb-2 flex-wrap">
                                     <h4 className="text-foreground font-black text-lg tracking-tight uppercase">{item.objective}</h4>
-                                    <span className="text-[10px] font-black text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 uppercase tracking-widest">{item.status}</span>
+                                    {item.status && <span className="text-[10px] font-black text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 uppercase tracking-widest">{item.status}</span>}
                                 </div>
                                 <p className="text-muted-foreground text-sm md:text-base leading-relaxed font-medium">{item.text}</p>
                             </div>
