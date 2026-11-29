@@ -617,24 +617,24 @@ window.slidesData = [
         notes: "Our hardware requirements ensure stability across both field and office environments. The software stack was strategically chosen for its real-time capabilities and cost-effectiveness for government use."
     },
     {
-        id: "conclusion",
-        title: "Conclusion",
+        id: "testing-methodology",
+        title: "Software Testing & Evaluation Methodology",
         content: (
-            <div className="flex flex-col gap-8 pt-4 max-w-5xl mx-auto w-full">
-                <p data-aos="fade-down" className="text-xl md:text-2xl text-foreground font-medium text-center leading-relaxed shrink-0 bg-muted/20 p-8 rounded-2xl border border-border">
-                    SyncVet bridges the gap between field veterinary operations and centralized data management through an offline-first, citizen-centric platform.
-                </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+            <div className="flex flex-col gap-6 pt-4 max-w-6xl mx-auto w-full">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {[
-                        { icon: "CheckCircle2", title: "Problem-Driven Design", text: "Built in direct response to specific CVO pain points." },
-                        { icon: "WifiOff", title: "Offline-First Priority", text: "Functions perfectly in low-connectivity areas critical for field work in LGUs." },
-                        { icon: "DollarSign", title: "Zero Deployment Cost", text: "Viable and sustainable for resource-limited government offices." },
-                        { icon: "HeartPulse", title: "Public Health Impact", text: "Modernizes operations and supports CDO's goal of becoming rabies-free." }
+                        { icon: "FlaskConical", title: "Functional Pilot Testing", text: "Conducted across 7 operational transaction areas involving CVO personnel and pet owners to test core workflows." },
+                        { icon: "ClipboardCheck", title: "Usability Evaluation Framework", text: "Evaluated using a 10-item usability questionnaire based on the System Usability Scale (SUS) / USE framework." },
+                        { icon: "Users", title: "Respondent Sample Size", text: "Evaluated with N = 25 completed responses from CVO veterinarians, field personnel, and pet owners." },
+                        { icon: "BarChart3", title: "Evaluation Criteria", text: "Evaluated across key dimensions including Ease of Use, Learnability, System Consistency, Integration of Functions, and User Confidence." }
                     ].map((item, i) => (
-                        <div key={i} data-aos="fade-up" data-aos-delay={`${i * 100}`} className={`bg-card p-8 rounded-[1.5rem] border border-border flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6 shadow-sm hover:border-primary/20 transition-all`}>
-                            <div className="bg-primary/5 border border-primary/10 p-4 rounded-xl shrink-0"><window.Icon name={item.icon} size={32} className="text-primary" /></div>
-                            <div>
-                                <h4 className="text-foreground font-black text-xl mb-1.5 tracking-tight">{item.title}</h4>
+                        <div key={i} data-aos="fade-up" data-aos-delay={`${i * 100}`} className="relative overflow-hidden bg-card p-8 rounded-2xl border border-border flex items-start gap-6 shadow-sm hover:border-primary/20 transition-all group">
+                            <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
+                            <div className="relative z-10 bg-primary/10 border border-primary/20 p-4 rounded-xl shrink-0">
+                                <window.Icon name={item.icon} size={28} className="text-primary" />
+                            </div>
+                            <div className="relative z-10">
+                                <h4 className="text-foreground font-black text-lg md:text-xl mb-2 tracking-tight uppercase">{item.title}</h4>
                                 <p className="text-muted-foreground text-sm md:text-base leading-relaxed font-medium">{item.text}</p>
                             </div>
                         </div>
@@ -642,7 +642,200 @@ window.slidesData = [
                 </div>
             </div>
         ),
-        notes: "To summarize, SyncVet directly addresses the critical problems..."
+        notes: "Our testing methodology consisted of two parts: functional pilot testing across 7 operational areas, and a usability evaluation using a modified SUS questionnaire with 25 respondents from CVO staff and pet owners."
+    },
+    {
+        id: "evaluation-results",
+        title: "Evaluation Results & Findings",
+        content: (
+            <div className="flex flex-col gap-6 pt-4 max-w-6xl mx-auto w-full">
+                {/* Functional Testing Results */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div data-aos="fade-right" className="relative overflow-hidden bg-card p-8 rounded-2xl border border-border shadow-sm flex flex-col">
+                        <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
+                        <div className="relative z-10">
+                            <div className="flex items-center gap-3 mb-6">
+                                <div className="bg-primary/10 border border-primary/20 p-3 rounded-xl">
+                                    <window.Icon name="CheckCircle2" size={24} className="text-primary" />
+                                </div>
+                                <div>
+                                    <h3 className="text-lg font-black text-foreground tracking-tight uppercase">Functional Testing</h3>
+                                    <span className="text-primary font-black text-sm">100% Pass Rate — 55/55 Test Cases</span>
+                                </div>
+                            </div>
+                            <div className="space-y-2">
+                                {[
+                                    { area: "Offline Capture & Sync", passed: "10/10" },
+                                    { area: "Multi-Pet Owner Registration", passed: "7/7" },
+                                    { area: "Walk-in Queue Management", passed: "8/8" },
+                                    { area: "QR Code Gen & Scanning", passed: "7/7" },
+                                    { area: "Mobile-to-Web Real-Time Sync", passed: "5/5" },
+                                    { area: "Reports & Forecast Display", passed: "8/8" },
+                                    { area: "Role-Based Access Control", passed: "10/10" }
+                                ].map((row, i) => (
+                                    <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors group">
+                                        <span className="text-sm font-bold text-foreground/80">{row.area}</span>
+                                        <span className="text-xs font-black text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">{row.passed} ✓</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Usability Score */}
+                    <div className="flex flex-col gap-6">
+                        <div data-aos="fade-left" className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-card/80 to-card/40 p-8 rounded-2xl border border-primary/20 shadow-sm flex-1 flex flex-col justify-center">
+                            <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
+                            <div className="relative z-10 text-center">
+                                <span className="text-primary font-black uppercase tracking-[0.3em] text-[10px] mb-4 block">Modified SUS Score</span>
+                                <h3 className="text-6xl md:text-7xl font-black text-foreground tracking-tighter mb-2">56.60</h3>
+                                <p className="text-muted-foreground font-medium text-sm">out of 100</p>
+                            </div>
+                        </div>
+
+                        <div data-aos="fade-left" data-aos-delay="100" className="bg-card p-6 rounded-2xl border border-border shadow-sm">
+                            <h4 className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-4 border-l-2 border-primary pl-3">Key Positive Findings</h4>
+                            <div className="flex items-start gap-3 mb-4">
+                                <window.Icon name="ThumbsUp" size={18} className="text-primary mt-0.5 shrink-0" />
+                                <p className="text-sm font-medium text-foreground/80 leading-relaxed"><span className="font-black text-primary">80%</span> of respondents (20/25) expressed strong willingness to use the system often/very often, and reported high learnability and functional integration.</p>
+                            </div>
+                            <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4 border-l-2 border-muted-foreground/30 pl-3">Constructive Feedback</h4>
+                            <div className="flex items-start gap-3">
+                                <window.Icon name="MessageCircle" size={18} className="text-muted-foreground mt-0.5 shrink-0" />
+                                <p className="text-sm font-medium text-muted-foreground leading-relaxed">Indicated opportunities for UI simplification regarding perceived screen complexity and navigation steps.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ),
+        notes: "We achieved a 100% pass rate across all 55 functional test cases. Our modified SUS score was 56.60. 80% of respondents expressed willingness to use the system, with constructive feedback pointing to opportunities for UI simplification."
+    },
+    {
+        id: "conclusions",
+        title: "Conclusions",
+        content: (
+            <div className="flex flex-col gap-6 pt-4 max-w-5xl mx-auto w-full">
+                {[
+                    {
+                        num: "1",
+                        objective: "Objective 1 — System Development",
+                        status: "Achieved",
+                        icon: "Code2",
+                        color: "primary",
+                        text: "SyncVet was successfully built as an integrated React Native Android app and Next.js web portal supported by a Supabase PostgreSQL backend."
+                    },
+                    {
+                        num: "2",
+                        objective: "Objective 2 — Field & Office Operations",
+                        status: "Verified",
+                        icon: "CheckCircle2",
+                        color: "primary",
+                        text: "Pilot testing confirmed that offline field recording, multi-pet registration under one owner, and mobile-to-web synchronization performed with 100% functional accuracy across 55 test cases."
+                    },
+                    {
+                        num: "3",
+                        objective: "Objective 3 — Usability Evaluation",
+                        status: "Evaluated",
+                        icon: "ClipboardCheck",
+                        color: "primary",
+                        text: "Usability evaluation with 25 respondents confirmed strong user adoption willingness, while providing valuable feedback for future UI workflow refinements."
+                    }
+                ].map((item, i) => (
+                    <div key={i} data-aos="fade-up" data-aos-delay={`${i * 150}`} className="relative overflow-hidden bg-card p-8 rounded-2xl border border-border hover:border-primary/30 transition-all shadow-sm group">
+                        <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
+                        <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-primary/5 blur-3xl" />
+                        <div className="relative z-10 flex items-start gap-6">
+                            <div className="bg-primary/10 border border-primary/20 w-14 h-14 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                <window.Icon name={item.icon} size={28} className="text-primary" />
+                            </div>
+                            <div className="flex-1">
+                                <div className="flex items-center gap-3 mb-2 flex-wrap">
+                                    <h4 className="text-foreground font-black text-lg tracking-tight uppercase">{item.objective}</h4>
+                                    <span className="text-[10px] font-black text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 uppercase tracking-widest">{item.status}</span>
+                                </div>
+                                <p className="text-muted-foreground text-sm md:text-base leading-relaxed font-medium">{item.text}</p>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        ),
+        notes: "In conclusion, all three objectives were met. SyncVet was successfully developed, field operations were verified with 100% accuracy, and usability was evaluated with feedback for future improvements."
+    },
+    {
+        id: "recommendations",
+        title: "Recommendations",
+        content: (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 max-w-6xl mx-auto w-full items-stretch">
+                {/* CVO Recommendations */}
+                <div data-aos="fade-right" className="bg-card p-6 md:p-8 rounded-2xl border border-border shadow-sm flex flex-col">
+                    <div className="flex items-center gap-4 mb-6 border-b border-border pb-6">
+                        <div className="bg-primary/10 p-3 rounded-xl border border-primary/20">
+                            <window.Icon name="Building2" size={24} className="text-primary" />
+                        </div>
+                        <div>
+                            <h3 className="text-lg md:text-xl font-black text-foreground tracking-tight uppercase">For the CVO</h3>
+                            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">City Veterinary Office</span>
+                        </div>
+                    </div>
+                    <div className="space-y-5 flex-1">
+                        <div className="flex items-start gap-4 p-4 rounded-xl bg-muted/20 hover:bg-muted/40 transition-colors">
+                            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                                <span className="text-primary font-black text-sm">1</span>
+                            </div>
+                            <div>
+                                <h4 className="font-black text-foreground text-base mb-1 tracking-tight">Designate a System Administrator</h4>
+                                <p className="text-sm text-muted-foreground font-medium leading-relaxed">Assign dedicated staff to manage user access roles, oversee data syncs, and maintain inventory records.</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-4 p-4 rounded-xl bg-muted/20 hover:bg-muted/40 transition-colors">
+                            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                                <span className="text-primary font-black text-sm">2</span>
+                            </div>
+                            <div>
+                                <h4 className="font-black text-foreground text-base mb-1 tracking-tight">Staff & Community Onboarding</h4>
+                                <p className="text-sm text-muted-foreground font-medium leading-relaxed">Provide user training guides focused on offline field entry and QR passport retrieval to streamline adoption.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Developer Recommendations */}
+                <div data-aos="fade-left" data-aos-delay="100" className="bg-card p-6 md:p-8 rounded-2xl border border-border shadow-sm flex flex-col">
+                    <div className="flex items-center gap-4 mb-6 border-b border-border pb-6">
+                        <div className="bg-primary/10 p-3 rounded-xl border border-primary/20">
+                            <window.Icon name="GraduationCap" size={24} className="text-primary" />
+                        </div>
+                        <div>
+                            <h3 className="text-lg md:text-xl font-black text-foreground tracking-tight uppercase">For Future Work</h3>
+                            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Developers & Researchers</span>
+                        </div>
+                    </div>
+                    <div className="space-y-5 flex-1">
+                        <div className="flex items-start gap-4 p-4 rounded-xl bg-muted/20 hover:bg-muted/40 transition-colors">
+                            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                                <span className="text-primary font-black text-sm">1</span>
+                            </div>
+                            <div>
+                                <h4 className="font-black text-foreground text-base mb-1 tracking-tight">Standardized SUS Testing</h4>
+                                <p className="text-sm text-muted-foreground font-medium leading-relaxed">Perform extended usability testing with a larger participant sample using standard agreement-based SUS wording.</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-4 p-4 rounded-xl bg-muted/20 hover:bg-muted/40 transition-colors">
+                            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                                <span className="text-primary font-black text-sm">2</span>
+                            </div>
+                            <div>
+                                <h4 className="font-black text-foreground text-base mb-1 tracking-tight">Feature Extensions</h4>
+                                <p className="text-sm text-muted-foreground font-medium leading-relaxed">Integrate automated SMS appointment reminders, automated stock reordering, and support for additional livestock species.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ),
+        notes: "We recommend the CVO designate a system administrator and provide staff training. For future researchers, we recommend standardized SUS testing with larger samples and feature extensions like SMS reminders and livestock support."
     },
     {
         id: "references",
