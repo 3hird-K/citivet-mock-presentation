@@ -1106,6 +1106,36 @@ window.slidesData = [
         notes: "We recommend the CVO designate a system administrator and provide staff training. For future researchers, we recommend standardized SUS testing with larger samples and feature extensions like SMS reminders and livestock support."
     },
     {
+        id: "demo",
+        title: "Demo App Video",
+        content: (
+            <div className="flex flex-col items-center justify-center min-h-[500px] w-full max-w-5xl mx-auto">
+                <div data-aos="fade-up" className="mb-6 text-center">
+                    <h3 className="text-3xl md:text-4xl font-black text-foreground mb-2 tracking-tight uppercase">SyncVet Demo</h3>
+                    <p className="text-base md:text-lg text-muted-foreground font-medium">A quick walkthrough of the mobile and web application.</p>
+                </div>
+
+                <div data-aos="zoom-in" data-aos-delay="100" className="w-full rounded-2xl border border-border bg-card shadow-premium overflow-hidden">
+                    <div className="px-5 py-3 border-b border-border bg-muted/20 flex items-center gap-2 text-primary">
+                        <window.Icon name="PlayCircle" size={18} />
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em]">Demo App Video</span>
+                    </div>
+                    <div className="relative w-full bg-black" style={{ paddingTop: '56.25%' }}>
+                        <video
+                            src="src/assets/demo/syncvet%20demo%20app.mp4"
+                            title="SyncVet Demo App Video"
+                            className="absolute inset-0 w-full h-full"
+                            controls
+                            playsInline
+                            preload="metadata"
+                        />
+                    </div>
+                </div>
+            </div>
+        ),
+        notes: "Here is a short demo video of the SyncVet application."
+    },
+    {
         id: "references",
         title: "References",
         content: (
