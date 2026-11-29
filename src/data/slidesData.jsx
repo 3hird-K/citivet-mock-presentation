@@ -323,7 +323,7 @@ const DiagramGallery = () => {
                         isDragging && zoom > 1 ? 'cursor-grabbing' : zoom > 1 ? 'cursor-grab' : 'cursor-default'
                     }`}
                 >
-                    <div className="flex flex-1 items-start justify-start p-4 md:p-10">
+                    <div className="flex flex-1 items-start justify-start px-4 pb-20 pt-4 md:px-10 md:pb-24 md:pt-10">
                         <img
                             key={activeDiagram.id}
                             src={activeDiagram.src}
@@ -335,34 +335,39 @@ const DiagramGallery = () => {
                         />
                     </div>
 
-                    <div
-                        className="sticky bottom-0 z-20 flex w-fit max-w-[95vw] shrink-0 flex-wrap items-center justify-center self-center gap-2 rounded-t-xl border border-b-0 border-white/10 bg-black/75 px-4 py-3 backdrop-blur-md"
-                        onPointerDown={(event) => event.stopPropagation()}
+                </div>,
+                document.body
+            )}
+
+            {isOpen && window.ReactDOM.createPortal(
+                <div
+                    data-image-viewer-controls="true"
+                    className="fixed bottom-0 left-1/2 z-[100001] flex w-fit max-w-[95vw] -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-t-xl border border-b-0 border-white/10 bg-black/75 px-4 py-3 backdrop-blur-md"
+                    onPointerDown={(event) => event.stopPropagation()}
+                >
+                    <button onClick={() => changeDiagram(activeIndex - 1)} aria-label="Previous diagram" className={lightboxButtonClass}>
+                        <window.Icon name="ChevronLeft" size={20} />
+                    </button>
+                    <button onClick={() => stepZoom(-0.25)} aria-label="Zoom out" className={lightboxButtonClass}>
+                        <window.Icon name="ZoomOut" size={20} />
+                    </button>
+                    <span className="min-w-[64px] text-center text-sm font-black tracking-wider tabular-nums">{Math.round(zoom * 100)}%</span>
+                    <button onClick={() => stepZoom(0.25)} aria-label="Zoom in" className={lightboxButtonClass}>
+                        <window.Icon name="ZoomIn" size={20} />
+                    </button>
+                    <button onClick={() => setZoom(1)} aria-label="Fit diagram to screen" className={lightboxButtonClass}>
+                        <window.Icon name="RotateCcw" size={18} />
+                    </button>
+                    <button onClick={() => changeDiagram(activeIndex + 1)} aria-label="Next diagram" className={lightboxButtonClass}>
+                        <window.Icon name="ChevronRight" size={20} />
+                    </button>
+                    <button
+                        onClick={() => setIsOpen(false)}
+                        aria-label="Close full-screen viewer"
+                        className="h-10 w-10 rounded-full flex items-center justify-center bg-destructive/80 hover:bg-destructive transition-all active:scale-95"
                     >
-                        <button onClick={() => changeDiagram(activeIndex - 1)} aria-label="Previous diagram" className={lightboxButtonClass}>
-                            <window.Icon name="ChevronLeft" size={20} />
-                        </button>
-                        <button onClick={() => stepZoom(-0.25)} aria-label="Zoom out" className={lightboxButtonClass}>
-                            <window.Icon name="ZoomOut" size={20} />
-                        </button>
-                        <span className="min-w-[64px] text-center text-sm font-black tracking-wider tabular-nums">{Math.round(zoom * 100)}%</span>
-                        <button onClick={() => stepZoom(0.25)} aria-label="Zoom in" className={lightboxButtonClass}>
-                            <window.Icon name="ZoomIn" size={20} />
-                        </button>
-                        <button onClick={() => setZoom(1)} aria-label="Fit diagram to screen" className={lightboxButtonClass}>
-                            <window.Icon name="RotateCcw" size={18} />
-                        </button>
-                        <button onClick={() => changeDiagram(activeIndex + 1)} aria-label="Next diagram" className={lightboxButtonClass}>
-                            <window.Icon name="ChevronRight" size={20} />
-                        </button>
-                        <button
-                            onClick={() => setIsOpen(false)}
-                            aria-label="Close full-screen viewer"
-                            className="h-10 w-10 rounded-full flex items-center justify-center bg-destructive/80 hover:bg-destructive transition-all active:scale-95"
-                        >
-                            <window.Icon name="X" size={22} />
-                        </button>
-                    </div>
+                        <window.Icon name="X" size={22} />
+                    </button>
                 </div>,
                 document.body
             )}
