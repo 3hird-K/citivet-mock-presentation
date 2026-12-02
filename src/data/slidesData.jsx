@@ -375,6 +375,20 @@ const DiagramGallery = () => {
     );
 };
 
+const TEAM_MEMBERS = [
+    { name: "Kayla Marie Labial", role: "System Analyst", photo: "src/assets/profile/kayla.jpg" },
+    { name: "Neil Dime", role: "Backend Developer", photo: "src/assets/profile/neil.png" },
+    { name: "Liel Princes Calo", role: "Technical Author", photo: "src/assets/profile/liel.jpg" },
+    { name: "Dave Adryanne Salem", role: "Frontend Developer", photo: "src/assets/profile/dave.JPG" },
+    { name: "Tirso Louise Gaccion", role: "Database Administrator", photo: "src/assets/profile/tirso.JPG" }
+];
+
+const TEAM_ADVISER = {
+    name: "Dr. Paul Joseph Estrera",
+    role: "Our Adviser",
+    photo: "src/assets/profile/SirEstrera.jpg"
+};
+
 window.slidesData = [
     {
         id: "title",
@@ -412,6 +426,58 @@ window.slidesData = [
             </div>
         ),
         notes: "Good morning/afternoon, panel members and everyone present. My name is Jungkook, and today I will be presenting our capstone project titled SyncVet..."
+    },
+    {
+        id: "team",
+        title: "The Research Team",
+        content: (
+            <div className="max-w-6xl mx-auto w-full">
+                <article
+                    data-aos="fade-down"
+                    className="group relative mx-auto mb-6 md:mb-7 w-full max-w-3xl overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 via-card to-card py-6 px-7 md:px-10 flex items-center gap-6 md:gap-8"
+                >
+                    <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
+                    <window.Icon name="GraduationCap" size={160} className="pointer-events-none absolute -right-7 -top-10 text-primary/10 group-hover:rotate-6 transition-transform duration-1000" />
+                    <div className="relative shrink-0">
+                        <div className="absolute inset-0 rounded-xl bg-primary/20 blur-xl" />
+                        <img
+                            src={TEAM_ADVISER.photo}
+                            alt={TEAM_ADVISER.name}
+                            className="relative h-24 w-24 md:h-28 md:w-28 rounded-xl object-cover object-top border-2 border-white/80 shadow-sm ring-2 ring-primary/30"
+                        />
+                    </div>
+                    <div className="relative z-10 flex flex-col text-left">
+                        <span className="text-xs font-black uppercase tracking-[0.25em] text-primary mb-2">{TEAM_ADVISER.role}</span>
+                        <h3 className="text-2xl md:text-3xl font-black text-foreground leading-tight">{TEAM_ADVISER.name}</h3>
+                    </div>
+                </article>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
+                    {TEAM_MEMBERS.map((member, index) => (
+                        <article
+                            key={member.name}
+                            data-aos="fade-up"
+                            data-aos-delay={index * 70}
+                            className="group relative overflow-hidden rounded-2xl border border-border bg-card py-4 px-3 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
+                        >
+                            <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
+                            <window.Icon name="PawPrint" size={84} className="pointer-events-none absolute -right-7 -top-7 text-primary/5 group-hover:rotate-12 transition-transform duration-1000" />
+                            <div className="relative mb-3">
+                                <div className="absolute inset-0 rounded-xl bg-primary/10 blur-lg group-hover:bg-primary/20 transition-colors" />
+                                <img
+                                    src={member.photo}
+                                    alt={member.name}
+                                    className="relative h-20 w-20 md:h-24 md:w-24 rounded-xl object-cover object-top border-2 border-white/80 shadow-sm ring-2 ring-primary/20"
+                                />
+                            </div>
+                            <span className="relative z-10 text-[9px] font-black uppercase tracking-[0.18em] text-primary/80 mb-1.5 leading-tight">{member.role}</span>
+                            <h3 className="relative z-10 text-base md:text-lg font-black text-foreground leading-tight">{member.name}</h3>
+                        </article>
+                    ))}
+                </div>
+            </div>
+        ),
+        notes: "Before we begin, allow us to introduce the people behind SyncVet: our System Analyst Kayla Marie Labial, Backend Developer Neil Dime, Technical Author Liel Princes Calo, Frontend Developer Dave Adryanne Salem, and Database Administrator Tirso Louise Gaccion — all under the guidance of our adviser, Dr. Paul Joseph Estrera."
     },
     {
         id: "background",
