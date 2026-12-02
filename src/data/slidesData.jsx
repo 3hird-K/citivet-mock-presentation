@@ -498,22 +498,19 @@ window.slidesData = [
                 {/* Specific Problems */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {[
-                        { title: "Field Data Loss", icon: "FileWarning", desc: "Paper logbooks from vaccination drives can be lost or damaged before they are encoded." },
-                        { title: "No Real-Time Sync", icon: "WifiOff", desc: "Field records reach the office only after being returned and manually encoded." },
-                        { title: "One Pet at a Time", icon: "PawPrint", desc: "Several pets of one owner cannot easily be registered under a single profile." },
-                        { title: "Separate Service Records", icon: "Files", desc: "Vaccination, walk-in, and spay/neuter logs are not linked to a shared owner or animal profile." },
-                        { title: "Slow, Error-Prone Reports", icon: "ClipboardList", desc: "Manual consolidation delays reports and invites encoding mistakes." },
-                        { title: "No Forecasting Tools", icon: "Brain", desc: "Vaccine supply, staffing, and scheduling are estimated manually and reactively." }
+                        { title: "Field Data Loss", icon: "FileWarning" },
+                        { title: "No Real-Time Sync", icon: "WifiOff" },
+                        { title: "One Pet at a Time", icon: "PawPrint" },
+                        { title: "Separate Service Records", icon: "Files" },
+                        { title: "Slow, Error-Prone Reports", icon: "ClipboardList" },
+                        { title: "No Forecasting Tools", icon: "Brain" }
                     ].map((p, i) => (
-                        <div key={i} data-aos="fade-up" data-aos-delay={`${i * 100}`} className="group relative overflow-hidden flex items-start gap-4 p-5 rounded-2xl bg-gradient-to-br from-card/90 to-muted/20 border border-border/70 hover:border-primary/30 transition-all duration-300">
+                        <div key={i} data-aos="fade-up" data-aos-delay={`${i * 100}`} className="group relative overflow-hidden flex items-center gap-4 p-5 md:p-6 rounded-2xl bg-gradient-to-br from-card/90 to-muted/20 border border-border/70 hover:border-primary/30 transition-all duration-300">
                             <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
                             <div className="relative z-10 w-11 h-11 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary group-hover:scale-105 transition-transform">
                                 <window.Icon name={p.icon} size={22} />
                             </div>
-                            <div className="relative z-10 text-left">
-                                <h4 className="font-black text-foreground text-base md:text-lg tracking-tight uppercase mb-1">{p.title}</h4>
-                                <p className="text-sm text-muted-foreground font-medium leading-snug">{p.desc}</p>
-                            </div>
+                            <h4 className="relative z-10 font-black text-foreground text-base md:text-lg tracking-tight uppercase">{p.title}</h4>
                         </div>
                     ))}
                 </div>
@@ -525,29 +522,38 @@ window.slidesData = [
         id: "objectives",
         title: "Objectives of the Study",
         content: (
-            <div className="flex flex-col gap-8 pt-4 max-w-6xl mx-auto w-full">
-                <div data-aos="zoom-in" className="bg-primary/5 p-8 rounded-xl border border-primary/20 text-center mb-2 relative">
+            <div className="flex flex-col gap-10 pt-4 max-w-6xl mx-auto w-full">
+                <div data-aos="zoom-in" className="bg-primary/5 p-8 rounded-xl border border-primary/20 text-center relative">
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Main Goal</div>
                     <p className="text-xl md:text-2xl font-bold text-foreground leading-relaxed max-w-4xl mx-auto">
                         To design, develop, and test a real-time mobile and web animal health management system with <span className="text-primary underline decoration-2 underline-offset-4">predictive resource forecasting</span> for the CDO-CVO.
                     </p>
                 </div>
-                <div className="flex flex-col md:flex-row gap-4 items-stretch">
-                    {[
-                        { action: "DESIGN", icon: "PenTool", desc: "System architecture and UI/UX for Mobile, Web, and ML-dashboards." },
-                        { action: "DEVELOP", icon: "Code2", desc: "Offline data capture and real-time cloud sync with forecasting engines." },
-                        { action: "FORECAST", icon: "TrendingUp", desc: "Use past-month data to predict current-month vaccine & supply needs." },
-                        { action: "TEST", icon: "TestTube", desc: "Evaluate functionality, usability, and forecast accuracy via field simulation." }
-                    ].map((obj, i) => (
-                        <div key={i} data-aos="fade-up" data-aos-delay={`${i * 150}`} className={`flex-1 p-6 rounded-2xl border border-border bg-card flex flex-col items-center text-center transition-all hover:border-primary/40 shadow-sm relative group`}>
-                            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary/20 group-hover:bg-primary transition-colors rounded-b-full"></div>
-                            <div className={`w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center mb-5 border border-primary/10`}>
-                                <window.Icon name={obj.icon} size={24} className="text-primary" />
+                <div className="relative">
+                    <div className="pointer-events-none absolute inset-x-16 top-1/2 hidden md:block h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+                    <div className="relative grid grid-cols-1 md:grid-cols-3 gap-5">
+                        {[
+                            { action: "DESIGN", icon: "PenTool" },
+                            { action: "DEVELOP", icon: "Code2" },
+                            { action: "TEST", icon: "TestTube" }
+                        ].map((obj, i) => (
+                            <div key={i} data-aos="fade-up" data-aos-delay={`${i * 150}`} className="group relative overflow-hidden min-h-[210px] md:min-h-[240px] flex flex-col justify-between p-7 md:p-8 rounded-3xl border border-border bg-gradient-to-b from-card to-muted/10 shadow-sm transition-all duration-300 hover:border-primary/40 hover:-translate-y-1 hover:shadow-xl">
+                                <span className="pointer-events-none absolute -right-3 -top-8 text-[110px] font-black leading-none text-foreground/[0.04] select-none transition-colors duration-300 group-hover:text-primary/10">
+                                    {String(i + 1).padStart(2, "0")}
+                                </span>
+                                <div className="relative z-10 flex items-start justify-between gap-3">
+                                    <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-sm transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
+                                        <window.Icon name={obj.icon} size={26} />
+                                    </div>
+                                    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-muted-foreground/50">Objective {String(i + 1).padStart(2, "0")}</span>
+                                </div>
+                                <div className="relative z-10">
+                                    <h3 className="text-2xl md:text-3xl font-black text-foreground tracking-tight uppercase leading-none">{obj.action}</h3>
+                                    <div className="mt-4 h-1 w-10 rounded-full bg-primary/30 transition-all duration-500 group-hover:w-full group-hover:bg-primary" />
+                                </div>
                             </div>
-                            <h3 className={`text-xl font-black mb-2 text-foreground tracking-widest uppercase`}>{obj.action}</h3>
-                            <p className="text-sm md:text-base text-muted-foreground font-medium leading-relaxed max-w-[240px]">{obj.desc}</p>
-                        </div>
-                    ))}
+                        ))}
+                    </div>
                 </div>
             </div>
         ),
@@ -557,49 +563,74 @@ window.slidesData = [
         id: "significance",
         title: "Significance of the Study",
         content: (
-            <div className="max-w-6xl mx-auto w-full flex flex-col gap-8">
-                {/* Direct Impact Group */}
-                <div className="flex flex-col gap-4">
-                    <span className="text-primary font-black uppercase tracking-[0.3em] text-[10px] opacity-70 ml-2">Direct Stakeholders</span>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                        {[
-                            { title: "City Vet Office", icon: "Building2", desc: "Optimized inventory through ML-driven forecasting based on past-month patterns." },
-                            { title: "Veterinary Staff", icon: "Stethoscope", desc: "Proactive resource alerts for the current month driven by historical data." },
-                            { title: "Pet Owners", icon: "Heart", desc: "Improved vaccine availability through data-driven supply chain forecasting." }
-                        ].map((item, i) => (
-                            <div key={i} data-aos="fade-up" data-aos-delay={`${i * 100}`} className="bg-card border border-border p-6 rounded-2xl shadow-sm hover:border-primary/30 transition-all flex flex-col gap-4">
-                                <div className="bg-primary/5 border border-primary/10 w-12 h-12 rounded-xl flex items-center justify-center text-primary">
-                                    <window.Icon name={item.icon} size={24} />
-                                </div>
-                                <div>
-                                    <h4 className="text-foreground font-black text-lg mb-1 tracking-tight uppercase">{item.title}</h4>
-                                    <p className="text-muted-foreground text-sm md:text-base leading-relaxed font-medium">{item.desc}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+            <div className="max-w-6xl mx-auto w-full flex flex-col gap-6">
+                {/* Direct Stakeholders */}
+                <section className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-primary/10 via-card to-card p-6 md:p-8">
+                    <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
+                    <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
+                    <div className="relative z-10">
+                        <div className="flex items-center gap-4 mb-6">
+                            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 text-primary">
+                                <window.Icon name="Users" size={18} />
+                            </span>
+                            <span className="text-[10px] font-black uppercase tracking-[0.35em] text-primary">Direct Stakeholders</span>
+                            <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
+                            <span className="text-[10px] font-black tracking-[0.25em] text-muted-foreground/50">01 — 03</span>
+                        </div>
 
-                {/* Extended Value Group */}
-                <div className="flex flex-col gap-4">
-                    <span className="text-primary font-black uppercase tracking-[0.3em] text-[10px] opacity-70 ml-2">Extended Impact</span>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl">
-                        {[
-                            { title: "Policymakers", icon: "PieChart", desc: "Real-time aggregated reports and hotspot maps for evidence-based planning." },
-                            { title: "Future Researchers", icon: "GraduationCap", desc: "A documented case study of modern mobile-web veterinary system development." }
-                        ].map((item, i) => (
-                            <div key={i} data-aos="fade-up" data-aos-delay={`${(i + 3) * 100}`} className="bg-card border border-border p-6 rounded-2xl shadow-sm hover:border-primary/30 transition-all flex items-center gap-6">
-                                <div className="bg-primary/5 border border-primary/10 w-14 h-14 rounded-xl flex items-center justify-center text-primary shrink-0">
-                                    <window.Icon name={item.icon} size={28} />
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {[
+                                { title: "City Vet Office", icon: "Building2" },
+                                { title: "Veterinary Staff", icon: "Stethoscope" },
+                                { title: "Pet Owners", icon: "Heart" }
+                            ].map((item, i) => (
+                                <div key={i} data-aos="fade-up" data-aos-delay={`${i * 100}`} className="group relative overflow-hidden min-h-[150px] flex flex-col justify-between p-6 rounded-2xl border border-border/70 bg-gradient-to-b from-card to-muted/10 shadow-sm transition-all duration-300 hover:border-primary/40 hover:-translate-y-1 hover:shadow-lg">
+                                    <span className="pointer-events-none absolute -right-2 -top-6 text-[86px] font-black leading-none text-foreground/[0.04] select-none transition-colors duration-300 group-hover:text-primary/10">
+                                        {String(i + 1).padStart(2, "0")}
+                                    </span>
+                                    <div className="relative z-10 w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-sm transition-transform duration-300 group-hover:rotate-6">
+                                        <window.Icon name={item.icon} size={24} />
+                                    </div>
+                                    <h4 className="relative z-10 text-base md:text-lg font-black text-foreground tracking-tight uppercase leading-tight">{item.title}</h4>
+                                    <div className="absolute bottom-0 left-0 h-1 w-0 bg-primary transition-all duration-300 group-hover:w-full" />
                                 </div>
-                                <div>
-                                    <h4 className="text-foreground font-black text-lg mb-1 tracking-tight uppercase">{item.title}</h4>
-                                    <p className="text-muted-foreground text-sm md:text-base leading-relaxed font-medium">{item.desc}</p>
-                                </div>
-                            </div>
-                        ))}
+                            ))}
+                        </div>
                     </div>
-                </div>
+                </section>
+
+                {/* Extended Impact */}
+                <section className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-card via-card to-muted/20 p-6 md:p-8">
+                    <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.03]" />
+                    <div className="relative z-10">
+                        <div className="flex items-center gap-4 mb-6">
+                            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 text-primary">
+                                <window.Icon name="Layers" size={18} />
+                            </span>
+                            <span className="text-[10px] font-black uppercase tracking-[0.35em] text-primary">Extended Impact</span>
+                            <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
+                            <span className="text-[10px] font-black tracking-[0.25em] text-muted-foreground/50">04 — 05</span>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {[
+                                { title: "Policymakers", icon: "PieChart" },
+                                { title: "Future Researchers", icon: "GraduationCap" }
+                            ].map((item, i) => (
+                                <div key={i} data-aos="fade-up" data-aos-delay={`${(i + 3) * 100}`} className="group relative overflow-hidden flex items-center gap-5 p-5 md:p-6 rounded-2xl border border-border/70 bg-card/90 shadow-sm transition-all duration-300 hover:border-primary/40 hover:shadow-lg">
+                                    <span className="pointer-events-none absolute -right-1 -top-7 text-[80px] font-black leading-none text-foreground/[0.04] select-none transition-colors duration-300 group-hover:text-primary/10">
+                                        {String(i + 4).padStart(2, "0")}
+                                    </span>
+                                    <div className="relative z-10 w-14 h-14 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 transition-transform duration-300 group-hover:scale-105">
+                                        <window.Icon name={item.icon} size={26} />
+                                    </div>
+                                    <h4 className="relative z-10 flex-1 text-base md:text-lg font-black text-foreground tracking-tight uppercase leading-tight">{item.title}</h4>
+                                    <window.Icon name="ArrowUpRight" size={18} className="relative z-10 text-muted-foreground/40 transition-colors duration-300 group-hover:text-primary" />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
             </div>
         ),
         notes: "SyncVet is significant to multiple groups of stakeholders..."
@@ -686,50 +717,62 @@ window.slidesData = [
         id: "comparison",
         title: "Related Systems Comparison",
         content: (
-            <div data-aos="fade-up" className="overflow-x-auto rounded-xl border border-border bg-card shadow-md mb-4 mt-6 max-w-6xl mx-auto w-full custom-scrollbar">
-                <table className="w-full text-left border-collapse m-0 min-w-[800px]">
-                    <thead>
-                        <tr className="border-b border-border bg-muted/50">
-                            <th className="px-6 py-5 text-[10px] font-black tracking-widest text-muted-foreground uppercase">Feature</th>
-                            <th className="px-4 py-5 text-[10px] font-black tracking-widest text-muted-foreground uppercase text-center w-32">RabDash</th>
-                            <th className="px-4 py-5 text-[10px] font-black tracking-widest text-muted-foreground uppercase text-center w-32">Pawnec</th>
-                            <th className="px-4 py-5 text-[10px] font-black tracking-widest text-muted-foreground uppercase text-center w-32">RADSS</th>
-                            <th className="px-4 py-5 text-[10px] font-black tracking-widest text-muted-foreground uppercase text-center w-32">VetCloud</th>
-                            <th className="px-4 py-5 text-[11px] font-black tracking-widest text-primary uppercase text-center w-40 bg-primary/5">SyncVet</th>
-                        </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border">
-                        {[
-                            { f: "Offline Data Entry", r: false, p: false, ra: false, v: false },
-                            { f: "Batch Pet Entry", r: false, p: false, ra: false, v: false },
-                            { f: "Real-Time Dashboard", r: true, p: true, ra: false, v: true },
-                            { f: "QR Code Pet Tagging", r: false, p: true, ra: false, v: false },
-                            { f: "ML-Driven Forecasting", r: false, p: false, ra: false, v: false },
-                            { f: "Appointment Sched.", r: false, p: true, ra: false, v: true },
-                            { f: "Pet Owner Portal", r: false, p: true, ra: false, v: true },
-                            { f: "Zero Cost (Gov't)", r: true, p: false, ra: true, v: false }
-                        ].map((row, i) => {
-                            const renderIcon = (val) => val ? <window.Icon name="Check" size={20} className="text-primary mx-auto" strokeWidth={3} /> : <window.Icon name="Minus" size={16} className="text-muted-foreground/20 mx-auto" />;
-                            return (
-                                <tr key={i} className="hover:bg-muted/30 transition-colors group">
-                                    <td className="px-6 py-4 text-foreground font-bold text-sm">{row.f}</td>
-                                    <td className="px-4 py-4 text-center">{renderIcon(row.r)}</td>
-                                    <td className="px-4 py-4 text-center">{renderIcon(row.p)}</td>
-                                    <td className="px-4 py-4 text-center">{renderIcon(row.ra)}</td>
-                                    <td className="px-4 py-4 text-center">{renderIcon(row.v)}</td>
-                                    <td className="px-4 py-4 text-center bg-primary/[0.02]">
-                                        <div className="bg-primary/10 text-primary w-8 h-8 rounded-lg flex items-center justify-center mx-auto border border-primary/20">
-                                            <window.Icon name="Check" size={16} strokeWidth={4} />
-                                        </div>
-                                    </td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
+            <div className="max-w-6xl mx-auto w-full flex flex-col gap-5">
+                {/* Existing Related Systems */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {[
+                        { name: "RabDash", tag: "Rabies Surveillance", icon: "Activity", desc: "A rabies data analytics dashboard used in Davao City, focused on online vaccination surveillance." },
+                        { name: "Pawnec", tag: "Private Clinics", icon: "Stethoscope", desc: "A clinic-centric pet health platform for private urban practices, built around continuous internet access." },
+                        { name: "RADSS", tag: "National Reporting", icon: "Globe2", desc: "The national animal health reporting system under PhilAHIS, designed for browser-based official reporting." },
+                        { name: "VetCloud", tag: "Commercial Suite", icon: "Cloud", desc: "A commercial veterinary clinic management suite with cloud-based records and subscription pricing." }
+                    ].map((sys, i) => (
+                        <div key={i} data-aos="fade-up" data-aos-delay={`${i * 100}`} className="group relative overflow-hidden flex flex-col gap-4 p-5 md:p-6 rounded-2xl border border-border/70 bg-gradient-to-br from-card to-muted/10 shadow-sm transition-all duration-300 hover:border-primary/30 hover:-translate-y-0.5 hover:shadow-md">
+                            <span className="pointer-events-none absolute -right-1 -top-7 text-[76px] font-black leading-none text-foreground/[0.04] select-none transition-colors duration-300 group-hover:text-primary/10">
+                                {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <div className="relative z-10 flex items-center gap-3">
+                                <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 transition-transform duration-300 group-hover:scale-105">
+                                    <window.Icon name={sys.icon} size={22} />
+                                </div>
+                                <div className="min-w-0">
+                                    <h4 className="text-base md:text-lg font-black text-foreground tracking-tight uppercase leading-none">{sys.name}</h4>
+                                    <span className="text-[9px] font-black uppercase tracking-[0.25em] text-primary/70">{sys.tag}</span>
+                                </div>
+                            </div>
+                            <p className="relative z-10 text-sm text-muted-foreground font-medium leading-relaxed">{sys.desc}</p>
+                        </div>
+                    ))}
+                </div>
+
+                {/* Proposed System */}
+                <div data-aos="fade-up" data-aos-delay="400" className="group relative overflow-hidden rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/15 via-card to-card p-6 md:p-8 shadow-lg">
+                    <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.05]" />
+                    <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-primary/20 blur-3xl" />
+                    <div className="pointer-events-none absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-primary via-primary/60 to-transparent" />
+                    <span className="pointer-events-none absolute -right-2 -top-10 text-[140px] font-black leading-none text-primary/[0.06] select-none transition-colors duration-300 group-hover:text-primary/10">
+                        05
+                    </span>
+                    <div className="relative z-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-7">
+                        <div className="relative shrink-0">
+                            <div className="absolute inset-0 rounded-2xl bg-primary/40 blur-xl transition-opacity duration-300 group-hover:opacity-100 opacity-70" />
+                            <div className="relative w-[72px] h-[72px] rounded-2xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground border border-primary/30 flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
+                                <window.Icon name="PawPrint" size={32} />
+                            </div>
+                        </div>
+                        <div className="flex-1 min-w-0">
+                            <div className="flex flex-wrap items-center gap-3 mb-2">
+                                <h4 className="text-2xl md:text-3xl font-black text-foreground tracking-tight uppercase leading-none">SyncVet</h4>
+                                <span className="text-[9px] font-black uppercase tracking-[0.25em] text-primary-foreground bg-primary px-3 py-1 rounded-full shadow-sm">Proposed System</span>
+                            </div>
+                            <p className="text-sm md:text-base text-muted-foreground font-medium leading-relaxed max-w-3xl">
+                                An offline-first mobile and web system for LGU field operations, real-time records, and predictive resource planning.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
         ),
-        notes: "SyncVet is the only system offering offline entry, batch entry, QR code, offline sync, and zero deployment cost..."
+        notes: "We reviewed several related systems. RabDash is an online rabies surveillance dashboard used in Davao City. Pawnec is a clinic-centric platform for private practices. RADSS is the national browser-based reporting system under PhilAHIS. VetCloud is a commercial cloud clinic suite. SyncVet is our proposed offline-first system built for LGU field operations."
     },
     {
         id: "methodology",
@@ -885,225 +928,253 @@ window.slidesData = [
         notes: "Our hardware requirements ensure stability across both field and office environments. The software stack was strategically chosen for its real-time capabilities and cost-effectiveness for government use."
     },
     {
-        id: "testing-methodology",
-        title: "Software Testing & Evaluation Methodology",
+        id: "forecasting-evaluation",
+        title: "Inventory Demand Forecasting",
         content: (
-            <div className="flex flex-col gap-6 pt-4 max-w-6xl mx-auto w-full">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {[
-                        { icon: "FlaskConical", title: "Functional Pilot Testing", text: "Conducted across 7 operational transaction areas involving CVO personnel and pet owners to test core workflows." },
-                        { icon: "ClipboardCheck", title: "Usability Evaluation Framework", text: "Evaluated using a 10-item usability questionnaire based on the System Usability Scale (SUS) / USE framework." },
-                        { icon: "Users", title: "Respondent Sample Size", text: "Evaluated with N = 25 completed responses from CVO veterinarians, field personnel, and pet owners." },
-                        { icon: "BarChart3", title: "Evaluation Criteria", text: "Evaluated across key dimensions including Ease of Use, Learnability, System Consistency, Integration of Functions, and User Confidence." }
-                    ].map((item, i) => (
-                        <div key={i} data-aos="fade-up" data-aos-delay={`${i * 100}`} className="relative overflow-hidden bg-card p-8 rounded-2xl border border-border flex items-start gap-6 shadow-sm hover:border-primary/20 transition-all group">
-                            <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
-                            <div className="relative z-10 bg-primary/10 border border-primary/20 p-4 rounded-xl shrink-0">
-                                <window.Icon name={item.icon} size={28} className="text-primary" />
-                            </div>
-                            <div className="relative z-10">
-                                <h4 className="text-foreground font-black text-lg md:text-xl mb-2 tracking-tight uppercase">{item.title}</h4>
-                                <p className="text-muted-foreground text-sm md:text-base leading-relaxed font-medium">{item.text}</p>
-                            </div>
+            <div className="flex flex-col gap-6 pt-4 max-w-5xl mx-auto w-full">
+                {/* Dataset Note */}
+                <div data-aos="fade-down" className="flex items-center gap-4 rounded-2xl border border-border bg-card px-5 py-4 shadow-sm">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                        <window.Icon name="FlaskConical" size={20} />
+                    </div>
+                    <div>
+                        <span className="block text-[9px] font-black uppercase tracking-[0.3em] text-primary/70">Evaluation Dataset</span>
+                        <p className="text-sm md:text-base font-semibold text-foreground leading-snug">20-record synthetic dataset modeled on barangay schedules.</p>
+                    </div>
+                </div>
+
+                {/* Model Comparison Table */}
+                <div data-aos="fade-up" data-aos-delay="100" className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-md">
+                    <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.03]" />
+                    <table className="relative w-full text-left border-collapse m-0">
+                        <thead>
+                            <tr className="border-b border-border bg-muted/50">
+                                <th className="px-6 py-4 text-[10px] font-black tracking-widest text-muted-foreground uppercase">Model</th>
+                                <th className="px-6 py-4 text-[10px] font-black tracking-widest text-muted-foreground uppercase text-right">MAE</th>
+                                <th className="px-6 py-4 text-[10px] font-black tracking-widest text-muted-foreground uppercase text-right">RMSE</th>
+                                <th className="px-6 py-4 text-[10px] font-black tracking-widest text-muted-foreground uppercase text-right">Compared with Baseline</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-border">
+                            <tr className="bg-primary/[0.06] hover:bg-primary/10 transition-colors">
+                                <td className="px-6 py-5">
+                                    <div className="flex items-center gap-2.5">
+                                        <window.Icon name="Trophy" size={18} className="text-primary shrink-0" />
+                                        <span className="text-sm md:text-base font-black text-foreground">Seasonal Naive (Baseline)</span>
+                                    </div>
+                                </td>
+                                <td className="px-6 py-5 text-sm md:text-base font-black text-primary text-right tabular-nums">0.343</td>
+                                <td className="px-6 py-5 text-sm md:text-base font-black text-primary text-right tabular-nums">0.432</td>
+                                <td className="px-6 py-5 text-right">
+                                    <span className="inline-block text-[9px] font-black uppercase tracking-widest text-primary-foreground bg-primary rounded-full px-3 py-1 shadow-sm">Baseline</span>
+                                </td>
+                            </tr>
+                            <tr className="hover:bg-muted/20 transition-colors">
+                                <td className="px-6 py-5 text-sm md:text-base font-bold text-foreground">Exponential Smoothing</td>
+                                <td className="px-6 py-5 text-sm md:text-base font-black text-foreground/80 text-right tabular-nums">0.362</td>
+                                <td className="px-6 py-5 text-sm md:text-base font-black text-foreground/80 text-right tabular-nums">0.476</td>
+                                <td className="px-6 py-5 text-right">
+                                    <div className="flex flex-col gap-0.5 text-[11px] font-black text-amber-500 tabular-nums">
+                                        <span>+5.5% MAE</span>
+                                        <span>+10.2% RMSE</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr className="hover:bg-muted/20 transition-colors">
+                                <td className="px-6 py-5 text-sm md:text-base font-bold text-foreground">Random Forest</td>
+                                <td className="px-6 py-5 text-sm md:text-base font-black text-foreground/80 text-right tabular-nums">0.357</td>
+                                <td className="px-6 py-5 text-sm md:text-base font-black text-foreground/80 text-right tabular-nums">0.514</td>
+                                <td className="px-6 py-5 text-right">
+                                    <div className="flex flex-col gap-0.5 text-[11px] font-black text-amber-500 tabular-nums">
+                                        <span>+4.1% MAE</span>
+                                        <span>+19.0% RMSE</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                {/* Key Insight */}
+                <div data-aos="fade-up" data-aos-delay="200" className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card p-6 md:p-7 shadow-sm">
+                    <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
+                    <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/10 blur-3xl" />
+                    <div className="relative z-10 flex items-start gap-4">
+                        <div className="w-11 h-11 rounded-xl bg-primary/15 border border-primary/25 text-primary flex items-center justify-center shrink-0">
+                            <window.Icon name="Lightbulb" size={22} />
                         </div>
-                    ))}
+                        <div>
+                            <h4 className="text-[11px] md:text-xs font-black uppercase tracking-[0.25em] text-primary mb-2">Key Insight — Baseline Outperforms Complex Modeling</h4>
+                            <p className="text-sm md:text-base text-foreground/80 font-medium leading-relaxed">
+                                The Seasonal Naive baseline produced the lowest MAE and RMSE compared with Exponential Smoothing and Random Forest. Consequently, the baseline was retained for the prototype. True predictive validation requires ingestion of actual CVO historical data.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         ),
-        notes: "Our testing methodology consisted of two parts: functional pilot testing across 7 operational areas, and a usability evaluation using a modified SUS questionnaire with 25 respondents from CVO staff and pet owners."
+        notes: "Our inventory demand forecasting was evaluated using a 20-record synthetic dataset modeled on barangay schedules. The Seasonal Naive baseline produced an MAE of 0.343 and RMSE of 0.432. Exponential Smoothing came in at 0.362 MAE and 0.476 RMSE, which is 5.5% higher MAE and 10.2% higher RMSE than the baseline. Random Forest produced 0.357 MAE and 0.514 RMSE, which is 4.1% higher MAE and 19.0% higher RMSE than the baseline. Because the baseline had the lowest error, it was retained for the prototype. True predictive validation still requires actual CVO historical data."
     },
     {
-        id: "evaluation-results",
-        title: "Evaluation Results & Findings",
+        id: "results-evaluation",
+        title: "Results and Evaluation",
         content: (
-            <div className="flex flex-col gap-6 pt-4 max-w-6xl mx-auto w-full">
-                {/* Functional Testing Results */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div data-aos="fade-right" className="relative overflow-hidden bg-card p-8 rounded-2xl border border-border shadow-sm flex flex-col">
-                        <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
-                        <div className="relative z-10">
-                            <div className="flex items-center gap-3 mb-6">
-                                <div className="bg-primary/10 border border-primary/20 p-3 rounded-xl">
-                                    <window.Icon name="CheckCircle2" size={24} className="text-primary" />
-                                </div>
-                                <div>
-                                    <h3 className="text-lg font-black text-foreground tracking-tight uppercase">Functional Testing</h3>
-                                    <span className="text-primary font-black text-sm">100% Pass Rate — 55/55 Test Cases</span>
-                                </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-4 max-w-6xl mx-auto w-full items-stretch">
+                {/* Functional Testing */}
+                <div data-aos="fade-right" className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 md:p-7 shadow-sm flex flex-col">
+                    <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
+                    <div className="relative z-10 flex flex-col h-full">
+                        <div className="flex items-center gap-3 mb-6">
+                            <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 text-primary flex items-center justify-center shrink-0">
+                                <window.Icon name="ClipboardCheck" size={22} />
                             </div>
-                            <div className="space-y-2">
-                                {[
-                                    { area: "Offline Capture & Sync", passed: "10/10" },
-                                    { area: "Multi-Pet Owner Registration", passed: "7/7" },
-                                    { area: "Walk-in Queue Management", passed: "8/8" },
-                                    { area: "QR Code Gen & Scanning", passed: "7/7" },
-                                    { area: "Mobile-to-Web Real-Time Sync", passed: "5/5" },
-                                    { area: "Reports & Forecast Display", passed: "8/8" },
-                                    { area: "Role-Based Access Control", passed: "10/10" }
-                                ].map((row, i) => (
-                                    <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors group">
-                                        <span className="text-sm font-bold text-foreground/80">{row.area}</span>
-                                        <span className="text-xs font-black text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">{row.passed} ✓</span>
-                                    </div>
+                            <div>
+                                <h3 className="text-lg md:text-xl font-black text-foreground tracking-tight uppercase leading-none">Functional Testing</h3>
+                                <span className="text-[9px] font-black uppercase tracking-[0.25em] text-primary/70">System Verification</span>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3 mb-6">
+                            <div className="rounded-xl border border-border bg-muted/20 p-4">
+                                <span className="block text-[9px] font-black uppercase tracking-[0.25em] text-muted-foreground mb-1">Test Cases</span>
+                                <span className="text-3xl md:text-4xl font-black text-foreground tracking-tighter leading-none">55</span>
+                            </div>
+                            <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
+                                <span className="block text-[9px] font-black uppercase tracking-[0.25em] text-primary/70 mb-1">Pass Rate</span>
+                                <span className="text-3xl md:text-4xl font-black text-primary tracking-tighter leading-none">100%</span>
+                            </div>
+                        </div>
+
+                        <div className="mt-auto">
+                            <span className="text-[9px] font-black uppercase tracking-[0.25em] text-muted-foreground">Areas Tested</span>
+                            <div className="flex flex-wrap gap-2 mt-3">
+                                {["Offline Sync", "Multi-Pet Registration", "Queue Management", "QR Identification", "Reports", "Access Control"].map((area, i) => (
+                                    <span key={i} className="px-3 py-1.5 rounded-full border border-border bg-muted/30 text-[11px] font-bold text-foreground/80">{area}</span>
                                 ))}
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    {/* Usability Score */}
-                    <div className="flex flex-col gap-6">
-                        <div data-aos="fade-left" className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-card/80 to-card/40 p-8 rounded-2xl border border-primary/20 shadow-sm flex-1 flex flex-col justify-center">
-                            <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
-                            <div className="relative z-10 text-center">
-                                <span className="text-primary font-black uppercase tracking-[0.3em] text-[10px] mb-4 block">Modified SUS Score</span>
-                                <h3 className="text-6xl md:text-7xl font-black text-foreground tracking-tighter mb-2">56.60</h3>
-                                <p className="text-muted-foreground font-medium text-sm">out of 100</p>
+                {/* Usability Evaluation */}
+                <div data-aos="fade-left" className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 md:p-7 shadow-sm flex flex-col">
+                    <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
+                    <div className="relative z-10 flex flex-col h-full">
+                        <div className="flex items-center gap-3 mb-6">
+                            <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 text-primary flex items-center justify-center shrink-0">
+                                <window.Icon name="Gauge" size={22} />
+                            </div>
+                            <div>
+                                <h3 className="text-lg md:text-xl font-black text-foreground tracking-tight uppercase leading-none">Usability Evaluation</h3>
+                                <span className="text-[9px] font-black uppercase tracking-[0.25em] text-primary/70">30 Respondents · Modified SUS</span>
                             </div>
                         </div>
 
-                        <div data-aos="fade-left" data-aos-delay="100" className="bg-card p-6 rounded-2xl border border-border shadow-sm">
-                            <h4 className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-4 border-l-2 border-primary pl-3">Key Positive Findings</h4>
-                            <div className="flex items-start gap-3 mb-4">
-                                <window.Icon name="ThumbsUp" size={18} className="text-primary mt-0.5 shrink-0" />
-                                <p className="text-sm font-medium text-foreground/80 leading-relaxed"><span className="font-black text-primary">80%</span> of respondents (20/25) expressed strong willingness to use the system often/very often, and reported high learnability and functional integration.</p>
+                        <div className="grid grid-cols-2 gap-3 mb-4">
+                            <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
+                                <span className="block text-[9px] font-black uppercase tracking-[0.25em] text-primary/70 mb-1">Modified SUS</span>
+                                <div className="flex items-end gap-1">
+                                    <span className="text-3xl md:text-4xl font-black text-primary tracking-tighter leading-none">60.25</span>
+                                    <span className="text-[11px] font-bold text-muted-foreground mb-0.5">/ 100</span>
+                                </div>
                             </div>
-                            <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4 border-l-2 border-muted-foreground/30 pl-3">Constructive Feedback</h4>
-                            <div className="flex items-start gap-3">
-                                <window.Icon name="MessageCircle" size={18} className="text-muted-foreground mt-0.5 shrink-0" />
-                                <p className="text-sm font-medium text-muted-foreground leading-relaxed">Indicated opportunities for UI simplification regarding perceived screen complexity and navigation steps.</p>
+                            <div className="rounded-xl border border-border bg-muted/20 p-4">
+                                <span className="block text-[9px] font-black uppercase tracking-[0.25em] text-muted-foreground mb-1">Benchmark</span>
+                                <div className="flex items-end gap-1">
+                                    <span className="text-3xl md:text-4xl font-black text-muted-foreground tracking-tighter leading-none">68.00</span>
+                                    <span className="text-[11px] font-bold text-muted-foreground mb-0.5">/ 100</span>
+                                </div>
                             </div>
+                        </div>
+
+                        <div className="space-y-2.5 mt-auto">
+                            <div className="rounded-xl border border-primary/20 bg-primary/5 p-3.5 flex items-center justify-between gap-3">
+                                <div>
+                                    <span className="block text-[9px] font-black uppercase tracking-[0.25em] text-primary/70">Top Rating</span>
+                                    <span className="text-sm font-bold text-foreground">Confidence</span>
+                                </div>
+                                <span className="text-xl font-black text-primary tabular-nums">4.53</span>
+                            </div>
+
                         </div>
                     </div>
                 </div>
             </div>
         ),
-        notes: "We achieved a 100% pass rate across all 55 functional test cases. Our modified SUS score was 56.60. 80% of respondents expressed willingness to use the system, with constructive feedback pointing to opportunities for UI simplification."
+        notes: "Functional testing covered 55 test cases with a 100% pass rate across offline sync, multi-pet registration, queue management, QR identification, reports, and access control. Usability evaluation involved 30 respondents and a modified SUS score of 60.25 out of 100 against the 68.00 benchmark. The top rating was confidence at 4.53."
     },
     {
-        id: "conclusions",
-        title: "Conclusions",
+        id: "summary-findings",
+        title: "Summary of Findings",
         content: (
-            <div className="flex flex-col gap-6 pt-4 max-w-5xl mx-auto w-full">
+            <div className="flex flex-col gap-4 pt-4 max-w-5xl mx-auto w-full">
                 {[
-                    {
-                        num: "1",
-                        objective: "Objective 1 — System Development",
-                        status: "Achieved",
-                        icon: "Code2",
-                        color: "primary",
-                        text: "SyncVet was successfully built as an integrated React Native Android app and Next.js web portal supported by a Supabase PostgreSQL backend."
-                    },
-                    {
-                        num: "2",
-                        objective: "Objective 2 — Field & Office Operations",
-                        status: "Verified",
-                        icon: "CheckCircle2",
-                        color: "primary",
-                        text: "Pilot testing confirmed that offline field recording, multi-pet registration under one owner, and mobile-to-web synchronization performed with 100% functional accuracy across 55 test cases."
-                    },
-                    {
-                        num: "3",
-                        objective: "Objective 3 — Usability Evaluation",
-                        status: "Evaluated",
-                        icon: "ClipboardCheck",
-                        color: "primary",
-                        text: "Usability evaluation with 25 respondents confirmed strong user adoption willingness, while providing valuable feedback for future UI workflow refinements."
-                    }
+                    { label: "System Development", icon: "Code2", text: "SyncVet successfully integrated mobile and web-based animal health records management." },
+                    { label: "Functional Testing", icon: "ClipboardCheck", text: "All 55 functional test cases passed, giving a 100% pass rate." },
+                    { label: "Evaluation", icon: "Gauge", text: "The modified SUS score was 60.25, while the predictive analytics evaluation showed that the seasonal-naive baseline performed better than Exponential Smoothing." }
                 ].map((item, i) => (
-                    <div key={i} data-aos="fade-up" data-aos-delay={`${i * 150}`} className="relative overflow-hidden bg-card p-8 rounded-2xl border border-border hover:border-primary/30 transition-all shadow-sm group">
-                        <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.04]" />
-                        <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-primary/5 blur-3xl" />
-                        <div className="relative z-10 flex items-start gap-6">
-                            <div className="bg-primary/10 border border-primary/20 w-14 h-14 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                                <window.Icon name={item.icon} size={28} className="text-primary" />
+                    <div key={i} data-aos="fade-up" data-aos-delay={`${i * 120}`} className="group relative overflow-hidden flex items-start gap-5 p-5 md:p-6 rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:border-primary/30 hover:shadow-md">
+                        <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.03]" />
+                        <span className="pointer-events-none absolute -right-1 -top-8 text-[90px] font-black leading-none text-foreground/[0.04] select-none transition-colors duration-300 group-hover:text-primary/10">
+                            {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary shadow-sm transition-transform duration-300 group-hover:scale-105">
+                            <window.Icon name={item.icon} size={24} />
+                        </div>
+                        <div className="relative z-10 flex-1 pt-0.5">
+                            <div className="flex items-center gap-2.5 mb-1">
+                                <span className="text-[9px] font-black uppercase tracking-[0.3em] text-primary/60">Finding {String(i + 1).padStart(2, "0")}</span>
+                                <div className="h-px flex-1 bg-border" />
                             </div>
-                            <div className="flex-1">
-                                <div className="flex items-center gap-3 mb-2 flex-wrap">
-                                    <h4 className="text-foreground font-black text-lg tracking-tight uppercase">{item.objective}</h4>
-                                    <span className="text-[10px] font-black text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 uppercase tracking-widest">{item.status}</span>
-                                </div>
-                                <p className="text-muted-foreground text-sm md:text-base leading-relaxed font-medium">{item.text}</p>
-                            </div>
+                            <h4 className="text-lg md:text-xl font-black uppercase tracking-tight text-foreground leading-tight mb-1">{item.label}</h4>
+                            <p className="text-sm md:text-base font-medium text-muted-foreground leading-relaxed">{item.text}</p>
                         </div>
                     </div>
                 ))}
             </div>
         ),
-        notes: "In conclusion, all three objectives were met. SyncVet was successfully developed, field operations were verified with 100% accuracy, and usability was evaluated with feedback for future improvements."
+        notes: "To summarize our findings: first, system development — SyncVet successfully integrated mobile and web-based animal health records management. Second, functional testing — all 55 functional test cases passed, giving a 100% pass rate. Third, evaluation — the modified SUS score was 60.25, while the predictive analytics evaluation showed that the seasonal-naive baseline performed better than Exponential Smoothing."
     },
     {
-        id: "recommendations",
-        title: "Recommendations",
+        id: "conclusion",
+        title: "Conclusion",
         content: (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 max-w-6xl mx-auto w-full items-stretch">
-                {/* CVO Recommendations */}
-                <div data-aos="fade-right" className="bg-card p-6 md:p-8 rounded-2xl border border-border shadow-sm flex flex-col">
-                    <div className="flex items-center gap-4 mb-6 border-b border-border pb-6">
-                        <div className="bg-primary/10 p-3 rounded-xl border border-primary/20">
-                            <window.Icon name="Building2" size={24} className="text-primary" />
-                        </div>
-                        <div>
-                            <h3 className="text-lg md:text-xl font-black text-foreground tracking-tight uppercase">For the CVO</h3>
-                            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">City Veterinary Office</span>
-                        </div>
-                    </div>
-                    <div className="space-y-5 flex-1">
-                        <div className="flex items-start gap-4 p-4 rounded-xl bg-muted/20 hover:bg-muted/40 transition-colors">
-                            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5">
-                                <span className="text-primary font-black text-sm">1</span>
+            <div className="max-w-5xl mx-auto w-full flex flex-col gap-4 pt-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {[
+                        "Centralized animal health records management was achieved.",
+                        "Offline recording and sync effectively support field operations.",
+                        "Multi-pet registration and QR IDs streamline record organization.",
+                        "All tested features passed functional specifications."
+                    ].map((point, i) => (
+                        <div key={i} data-aos="fade-up" data-aos-delay={`${i * 100}`} className="group relative overflow-hidden flex items-start gap-4 p-5 md:p-6 rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:border-primary/30 hover:shadow-md">
+                            <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.03]" />
+                            <span className="pointer-events-none absolute -right-1 -top-7 text-[72px] font-black leading-none text-foreground/[0.04] select-none transition-colors duration-300 group-hover:text-primary/10">
+                                {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <div className="relative z-10 w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 text-primary flex items-center justify-center shrink-0">
+                                <window.Icon name="CheckCircle2" size={20} />
                             </div>
-                            <div>
-                                <h4 className="font-black text-foreground text-base mb-1 tracking-tight">Designate a System Administrator</h4>
-                                <p className="text-sm text-muted-foreground font-medium leading-relaxed">Assign dedicated staff to manage user access roles, oversee data syncs, and maintain inventory records.</p>
+                            <div className="relative z-10">
+                                <p className="text-sm md:text-base font-bold text-foreground leading-snug">{point}</p>
                             </div>
                         </div>
-                        <div className="flex items-start gap-4 p-4 rounded-xl bg-muted/20 hover:bg-muted/40 transition-colors">
-                            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5">
-                                <span className="text-primary font-black text-sm">2</span>
-                            </div>
-                            <div>
-                                <h4 className="font-black text-foreground text-base mb-1 tracking-tight">Staff & Community Onboarding</h4>
-                                <p className="text-sm text-muted-foreground font-medium leading-relaxed">Provide user training guides focused on offline field entry and QR passport retrieval to streamline adoption.</p>
-                            </div>
-                        </div>
-                    </div>
+                    ))}
                 </div>
 
-                {/* Developer Recommendations */}
-                <div data-aos="fade-left" data-aos-delay="100" className="bg-card p-6 md:p-8 rounded-2xl border border-border shadow-sm flex flex-col">
-                    <div className="flex items-center gap-4 mb-6 border-b border-border pb-6">
-                        <div className="bg-primary/10 p-3 rounded-xl border border-primary/20">
-                            <window.Icon name="GraduationCap" size={24} className="text-primary" />
-                        </div>
-                        <div>
-                            <h3 className="text-lg md:text-xl font-black text-foreground tracking-tight uppercase">For Future Work</h3>
-                            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Developers & Researchers</span>
-                        </div>
+                <div data-aos="fade-up" data-aos-delay="400" className="relative overflow-hidden flex items-start gap-4 p-5 md:p-6 rounded-2xl border border-border bg-card shadow-sm">
+                    <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.03]" />
+                    <span className="pointer-events-none absolute -right-1 -top-8 text-[90px] font-black leading-none text-foreground/[0.04] select-none">05</span>
+                    <div className="relative z-10 w-12 h-12 rounded-xl bg-muted/50 border border-border text-muted-foreground flex items-center justify-center shrink-0">
+                        <window.Icon name="Clock" size={22} />
                     </div>
-                    <div className="space-y-5 flex-1">
-                        <div className="flex items-start gap-4 p-4 rounded-xl bg-muted/20 hover:bg-muted/40 transition-colors">
-                            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5">
-                                <span className="text-primary font-black text-sm">1</span>
-                            </div>
-                            <div>
-                                <h4 className="font-black text-foreground text-base mb-1 tracking-tight">Standardized SUS Testing</h4>
-                                <p className="text-sm text-muted-foreground font-medium leading-relaxed">Perform extended usability testing with a larger participant sample using standard agreement-based SUS wording.</p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-4 p-4 rounded-xl bg-muted/20 hover:bg-muted/40 transition-colors">
-                            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5">
-                                <span className="text-primary font-black text-sm">2</span>
-                            </div>
-                            <div>
-                                <h4 className="font-black text-foreground text-base mb-1 tracking-tight">Feature Extensions</h4>
-                                <p className="text-sm text-muted-foreground font-medium leading-relaxed">Integrate automated SMS appointment reminders, automated stock reordering, and support for additional livestock species.</p>
-                            </div>
-                        </div>
+                    <div className="relative z-10">
+                        <p className="text-sm md:text-base font-bold text-foreground leading-snug">Predictive validation with real CVO data are still required.</p>
                     </div>
                 </div>
             </div>
         ),
-        notes: "We recommend the CVO designate a system administrator and provide staff training. For future researchers, we recommend standardized SUS testing with larger samples and feature extensions like SMS reminders and livestock support."
+        notes: "In conclusion, centralized animal health records management was achieved. Offline recording and sync effectively support field operations, while multi-pet registration and QR IDs streamline record organization. All tested features passed functional specifications. However, predictive validation with real CVO data are still required."
     },
     {
         id: "demo",
@@ -1236,6 +1307,17 @@ window.slidesData = [
                 </div>
                 <h2 data-aos="fade-up" data-aos-delay="100" className="text-5xl md:text-6xl font-black text-foreground mb-4 tracking-tight uppercase">Ready for Questions</h2>
                 <p data-aos="fade-up" data-aos-delay="200" className="text-xl md:text-2xl text-muted-foreground max-w-xl font-medium tracking-tight">Thank you for your valuable time and attention.</p>
+                <div data-aos="fade-up" data-aos-delay="300" className="mt-10 flex flex-col items-center gap-3">
+                    <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/60">Presented by</span>
+                    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+                        {["Calo", "Dime", "Gaccion", "Labial", "Salem"].map((name, i) => (
+                            <React.Fragment key={name}>
+                                {i > 0 && <span className="text-primary/40">•</span>}
+                                <span className="text-sm md:text-base font-black uppercase tracking-[0.18em] text-foreground/80">{name}</span>
+                            </React.Fragment>
+                        ))}
+                    </div>
+                </div>
             </div>
         ),
         notes: "We look forward to your valuable feedback. Thank you!"
